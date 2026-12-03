@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3H92VJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Race Online · Comunidad de simracing</title>
+<meta name="description" content="Comunidad de simracing con más de 6 años de experiencia. Campeonatos de Assetto Corsa EVO, ACC, Automobilista y mucho más. Únete a nuestro Discord.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#0B0D10; --panel:#14171C; --panel-2:#1B1F26; --hairline:#262B33;
+    --text:#E7EAEE; --text-dim:#8B93A1; --cyan:#f01c26; --cyan-dim:#4d1a1c;
+    --amber:#FFB020; --radius:10px;
+
+        /* ===== Ajustes de las fichas (cámbialos aquí) ===== */
+    --logo-h:118px;         /* altura del logo en escritorio */
+    --logo-h-m:100px;       /* altura del logo en móvil */
+    --wrap-max:1880px;      /* ancho máximo del contenedor */
+    --wrap-pad:22px;        /* margen lateral del contenedor */
+    --cols:4;               /* fichas por fila en escritorio */
+    --card-gap:22px;        /* separación entre fichas */
+    --card-radius:15px;     /* redondeo de esquinas */
+    --card-title:45px;      /* tamaño del título (centro) */
+    --card-sub:13px;        /* tamaño del subtexto (abajo) */
+    --card-vignette:0.85;   /* intensidad de la viñeta (0 a 1) */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(0,229,199,0.06), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(255,176,32,0.05), transparent 55%),
+      var(--asphalt);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  h1,h2,h3{font-family:'Teko',sans-serif;font-weight:600;letter-spacing:0.3px;margin:0;}
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--wrap-max);margin:0 auto;padding:0 var(--wrap-pad);}
+
+  /* ===== Cabecera / hero ===== */
+  .hero{text-align:center;padding:40px 0 40px;}
+  .hero-logo{height:var(--logo-h);width:auto;object-fit:contain;display:block;margin:0 auto 26px;}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1;}
+  .hero h1 span{color:var(--cyan);}
+  .hero p{
+    max-width:900px;margin:18px auto 0;
+    color:var(--text-dim);font-size:17px;line-height:1.65;
+  }
+  .hero p strong{color:var(--text);font-weight:600;}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:13px 28px;border-radius:8px;border:1px solid var(--hairline);
+    font:600 15px 'Inter',sans-serif;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .btn-primary{background:var(--cyan);border-color:var(--cyan);color:#fff;}
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* ===== Fichas verticales 3:4 (mismo estilo que el desplegable) ===== */
+  .section-title{
+    text-align:center;font-size:30px;margin:10px 0 22px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(var(--cols),1fr);
+    gap:var(--card-gap);
+    padding-bottom:60px;
+  }
+  .card{
+    position:relative;display:block;
+    aspect-ratio:3/4;
+    border-radius:var(--card-radius);
+    overflow:hidden;
+    border:1px solid var(--hairline);
+    background:var(--panel);
+  }
+  .card img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .35s ease;
+  }
+  .card:hover{border-color:var(--cyan);}
+  .card:hover img{transform:scale(1.05);}
+  /* Viñeta: oscurece los bordes y deja el centro más claro */
+  .card-cap{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:20px;
+    background:
+      radial-gradient(ellipse at center, rgba(11,13,16,.15) 30%, rgba(11,13,16,var(--card-vignette)) 100%),
+      linear-gradient(0deg, rgba(11,13,16,.75), rgba(11,13,16,0) 45%);
+  }
+  .card-cap b{
+    font:600 var(--card-title)/1 'Teko',sans-serif;letter-spacing:.3px;color:#fff;
+  }
+  .card-cap small{
+    position:absolute;left:20px;right:20px;bottom:30px;
+    font:500 var(--card-sub)/1.4 'Inter',sans-serif;color:var(--text);
+  }
+
+  footer{
+    text-align:center;color:var(--text-dim);font-size:13px;
+    padding:24px 20px 36px;border-top:1px solid var(--hairline);
+  }
+
+  .stats{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;
+    font:500 14px 'Inter',sans-serif;color:var(--text-dim);}
+  .stat b{font:700 22px 'Teko',sans-serif;color:var(--text);margin-right:4px;letter-spacing:.3px;}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ba55d;margin-right:6px;}
+
+  /* ===== Tablet / móvil ===== */
+  @media (max-width:900px){
+    .cards{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 min(var(--wrap-pad),14px);}
+    .hero{padding:32px 0 28px;}
+    .hero-logo{height:var(--logo-h-m);}
+    .hero p{font-size:15.5px;}
+    .cards{grid-template-columns:1fr;gap:14px;}   /* 1 ficha por ancho de página */
+  }
+  /* ===== Panel de ajustes (solo se ve con home.html#ajustes) ===== */
+  #ajp{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:300px;max-width:calc(100% - 24px);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--cyan);border-radius:12px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #ajp.on{display:block}
+  #ajp h3{font-size:22px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+  #ajp label{display:block;font-size:12px;color:var(--text-dim);margin:8px 0 0}
+  #ajp label span{display:flex;justify-content:space-between}
+  #ajp label b{color:var(--text);font:700 12px 'JetBrains Mono',monospace}
+  #ajp input[type=range]{width:100%;accent-color:var(--cyan)}
+  #ajp button{margin-top:10px;width:100%;padding:9px;border-radius:8px;border:1px solid var(--cyan);background:var(--cyan);color:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer}
+  #ajp button.g{background:transparent;color:var(--text);border-color:var(--hairline);margin-top:6px}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;} .card img,.btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <img class="hero-logo" src="https://raw.githubusercontent.com/raceonline1/academy/refs/heads/main/logos/logopng.png" alt="Race Online">
+    <h1>Bienvenido a <span>Race Online</span></h1>
+    <p>
+      Somos una comunidad de simracing con <strong>más de 6 años de experiencia</strong>.
+      Organizamos campeonatos de <strong>Assetto Corsa EVO</strong>, <strong>Assetto Corsa Competizione</strong>,
+      <strong>Automobilista</strong> y mucho más. Carreras limpias, ambiente cercano y competición para todos los niveles.
+      Ven a correr con nosotros.
+    </p>
+    <div class="cta">
+      <!-- CAMBIA el enlace de invitación al Discord -->
+      <a class="btn btn-primary" href="https://discord.gg/GuRWJtFc9N" target="_blank" rel="noopener">Únete al Discord</a>
+    </div>
+    <div class="stats" id="discordStats" hidden>
+      <span class="stat"><b id="dcMembers">–</b> miembros</span>
+      <span class="stat"><i class="dot"></i><b id="dcOnline">–</b> en línea</span>
+    </div>
+  </section>
+
+  <!-- ===== FICHAS ===== -->
+  <section class="cards">
+
+    <!-- 1. Academy AC Evo (enlace a la tienda/academy) -->
+    <a class="card" href="https://raceonline1.github.io/academy/index.html">
+      <img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/Sito2-1920x1080.jpg" alt="" loading="lazy">
+      <span class="card-cap"><b>Academy AC Evo</b><small>Campeonato, tienda y clasificaciones</small></span>
+    </a>
+
+    <!-- 2. Discord: CAMBIA el enlace -->
+    <a class="card" href="https://discord.gg/GuRWJtFc9N" target="_blank" rel="noopener">
+      <img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/SEBRING-19-1920x1080.jpg" alt="" loading="lazy">
+      <span class="card-cap"><b>Discord</b><small>Únete a la comunidad y participa</small></span>
+    </a>
+
+    <!-- 3. Instagram: CAMBIA el enlace -->
+    <a class="card" href="https://www.instagram.com/raceonline_/" target="_blank" rel="noopener">
+      <img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/KTM-X-BOW-GT2-9-1920x1080.jpg" alt="" loading="lazy">
+      <span class="card-cap"><b>Instagram</b><small>Fotos, resultados y novedades</small></span>
+    </a>
+
+    <!-- 4. TikTok: CAMBIA el enlace -->
+    <a class="card" href="https://www.tiktok.com/@TU_USUARIO" target="_blank" rel="noopener">
+      <img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/Kyalami-3-1080x608.jpg" alt="" loading="lazy">
+      <span class="card-cap"><b>TikTok</b><small>Los mejores momentos en vídeo</small></span>
+    </a>
+
+  </section>
+</main>
+
+<footer>© Race Online · Comunidad de simracing</footer>
+
+<div id="ajp"></div>
+<script>
+/* Panel de ajustes: abre home.html#ajustes para verlo. Puedes borrar todo este bloque al terminar. */
+function ajInit(){
+  const AJ_FORZAR=false; // pon false cuando termines de ajustar
+if(!AJ_FORZAR && !/ajustes/.test(location.href+document.referrer))return;
+  if(document.getElementById('ajp').classList.contains('on'))return;
+  const R=document.documentElement,P=document.getElementById('ajp');
+  const S=[['--logo-h','Logo en escritorio',40,400,2,'px'],['--logo-h-m','Logo en móvil',40,300,2,'px'],
+   ['--wrap-max','Ancho del contenedor (escritorio)',700,2400,10,'px'],['--wrap-pad','Margen lateral',0,80,1,'px'],
+   ['--cols','Fichas por fila (escritorio)',2,6,1,''],['--card-gap','Separación entre fichas',0,40,1,'px'],
+   ['--card-radius','Redondeo de esquinas',0,30,1,'px'],['--card-title','Tamaño del título de la ficha',20,90,1,'px'],
+   ['--card-sub','Tamaño del subtexto',9,22,1,'px'],['--card-vignette','Intensidad de la viñeta',0,1,0.05,'']];
+  const cur=k=>parseFloat(getComputedStyle(R).getPropertyValue(k));
+  const val={};S.forEach(s=>val[s[0]]=cur(s[0]));
+  P.innerHTML='<h3>Ajustes</h3>'+S.map(s=>`<label><span>${s[1]}<b id="v${s[0]}">${val[s[0]]}${s[5]}</b></span><input type="range" data-k="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${val[s[0]]}"></label>`).join('')+
+   '<button id="ajc">Copiar valores</button><button class="g" id="ajx">Ocultar panel</button>';
+  P.classList.add('on');
+  P.querySelectorAll('input').forEach(i=>i.oninput=()=>{const s=S.find(x=>x[0]===i.dataset.k);val[s[0]]=+i.value;R.style.setProperty(s[0],i.value+s[5]);document.getElementById('v'+s[0]).textContent=i.value+s[5]});
+  document.getElementById('ajx').onclick=()=>P.classList.remove('on');
+  document.getElementById('ajc').onclick=function(){
+    const t=S.map(s=>`    ${s[0]}:${val[s[0]]}${s[5]};`).join('\n');
+    const done=()=>{this.textContent='Copiado: pégalo en :root';setTimeout(()=>this.textContent='Copiar valores',2000)};
+    navigator.clipboard?navigator.clipboard.writeText(t).then(done,()=>prompt('Copia estos valores:',t)):prompt('Copia estos valores:',t);
+  };
+}
+ajInit();
+addEventListener('hashchange',ajInit);
+</script>
+<script>
+(function(){
+  const CODE='GuRWJtFc9N';
+  const box=document.getElementById('discordStats');
+  const fmt=n=>n.toLocaleString('es-ES');
+  async function load(){
+    try{
+      const r=await fetch('https://discord.com/api/v9/invites/'+CODE+'?with_counts=true');
+      if(!r.ok) throw 0;
+      const d=await r.json();
+      document.getElementById('dcMembers').textContent=fmt(d.approximate_member_count);
+      document.getElementById('dcOnline').textContent=fmt(d.approximate_presence_count);
+      box.hidden=false;
+    }catch(e){ box.hidden=true; }
+  }
+  load();
+  setInterval(load,300000);
+})();
+</script>
+</body>
+</html>
