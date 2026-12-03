@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3H92VJ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="YXhgYBpUtD-4RFAH6osFGzhZY3rgXjqU88gWDc4pk50" />
@@ -951,6 +957,8 @@
   .rs-cap b{font:600 40px/1 'Teko',sans-serif;letter-spacing:.3px;color:#fff}
   .rs-cap small{font:500 13px 'Inter',sans-serif;color:var(--text)}
   @media (max-width:760px){nav.tabs button.rs-burger{grid-column:1/-1;justify-self:center;margin:2px 0 0}}
+  /* Móvil: la barra de la X es baja y fija (sin hueco negro) */
+  @media (max-width:760px){.rs-top{height:64px}}
   @media (prefers-reduced-motion:reduce){.rs-drawer,.rs-overlay,.rs-burger span{transition:none}}
 </style>
 </head>
@@ -993,6 +1001,8 @@
     <a class="rs-banner" href="https://raceonline1.github.io/academy/hotlaps.html" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/WEBSITE_Cota_2-1-1080x608.jpg" alt="" loading="lazy"><span class="rs-cap"><b>Hotlaps</b><small>Mejores vueltas por circuito</small></span></a>
     <a class="rs-banner" href="https://raceonline1.github.io/academy/live.html" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/SPA-23-1080x608.jpg" alt="" loading="lazy"><span class="rs-cap"><b>Live timing</b><small>Carrera en directo</small></span></a>
     <a class="rs-banner" href="#" id="btnIrQA"><img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/FUJI-GP-6-1080x608.jpg" alt="" loading="lazy"><span class="rs-cap"><b>Q&amp;A</b><small>Guía completa de la web</small></span></a>
+    <!-- FICHA NUEVA: cambia href, la URL de la imagen y los textos de <b> y <small> -->
+    <a class="rs-banner" href="https://discord.gg/GuRWJtFc9N" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/raceonline1/academy//refs/heads/main/circuitos/DONINGTON-36-1080x608.jpg" alt="" loading="lazy"><span class="rs-cap"><b>Discord</b><small>Discord de la comunidad</small></span></a>
   </div>
 </aside>
 
