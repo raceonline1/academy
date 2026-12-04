@@ -110,6 +110,9 @@
   footer{
     text-align:center;color:var(--text-dim);font-size:13px;
     padding:24px 20px 36px;border-top:1px solid var(--hairline);
+    footer a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px;}
+    footer a:hover{color:var(--cyan);}
+    
   }
 
   .stats{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;
@@ -196,8 +199,7 @@
   </section>
 </main>
 
-<footer>© Race Online · Comunidad de simracing</footer>
-
+<footer>© Race Online · Comunidad de simracing · <a href="#" onclick="rosCookies.reabrir();return false">Cookies</a></footer>
 <div id="ajp"></div>
 <script>
 /* Panel de ajustes: abre home.html#ajustes para verlo. Puedes borrar todo este bloque al terminar. */
