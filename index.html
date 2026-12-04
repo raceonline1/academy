@@ -813,6 +813,10 @@
     display:flex;justify-content:center;gap:10px;
   }
   .site-footer .logout-btn, .site-footer .login-header-btn{padding:10px 26px;font-size:13px;}
+  .site-footer{flex-wrap:wrap;}
+  .ck-link{flex-basis:100%;text-align:center;font:500 12px 'Inter',sans-serif;color:var(--text-dim);}
+  .ck-link a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px;}
+  .ck-link a:hover{color:var(--cyan);}
 
   @media (max-width:640px){
     .topbar-inner{flex-direction:column;align-items:stretch;gap:12px;}
@@ -1267,6 +1271,7 @@
 <footer class="site-footer">
   <button class="login-header-btn" id="btnIrLogin" style="display:none;">Iniciar sesión</button>
   <button class="logout-btn" id="btnCerrarSesion" style="display:none;">Cerrar sesión</button>
+  <div class="ck-link"><a href="#" onclick="rosCookies.reabrir();return false">Cookies</a></div>
 </footer>
 
 <div class="overlay" id="modalComprar">
