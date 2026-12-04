@@ -1138,5 +1138,102 @@ loadPilotos().then(loadCoches);loadTracks();
 if(qs.get('demo'))demo();else connect();
 </script>
 <script src="mapa-variantes.js"></script>
+  <!-- ============================================================
+  AVISO DE COOKIES (pequeño) · pégalo justo antes de </body>
+  en index.html y en home.html.
+
+  IMPORTANTE:
+  1) El ID de Analytics (GA_ID) ya está puesto: G-GVWEVDJ870.
+  2) BORRA el bloque antiguo de Google que hay al principio del <head>
+     (las líneas 4 a 9 con googletagmanager). Este aviso carga
+     Analytics solo si el visitante pulsa "Aceptar".
+  3) Cambia href="politica-cookies.html" por tu página de política de cookies.
+  4) Opcional: enlace para cambiar la decisión, por ejemplo en el pie:
+     <a href="#" onclick="rosCookies.reabrir();return false">Cookies</a>
+============================================================ -->
+<div id="rosCk" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de analítica para medir las visitas. <a href="politica-cookies.html">Más info</a></p>
+  <div class="rosCk-btns">
+    <button type="button" id="rosCkNo">Rechazar</button>
+    <button type="button" id="rosCkSi">Aceptar</button>
+  </div>
+</div>
+
+<style>
+  #rosCk{
+    position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:1000;
+    width:300px;max-width:calc(100% - 24px);
+    background:var(--panel,#14171C);border:1px solid var(--hairline,#262B33);border-radius:10px;
+    padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.55);
+    font:400 12.5px/1.45 'Inter',system-ui,sans-serif;color:var(--text,#E7EAEE);
+  }
+  #rosCk[hidden]{display:none}
+  #rosCk p{margin:0 0 9px;color:var(--text-dim,#8B93A1)}
+  #rosCk a{color:var(--text,#E7EAEE);text-decoration:underline;text-underline-offset:2px}
+  #rosCk a:hover{color:var(--cyan,#f01c26)}
+  .rosCk-btns{display:flex;gap:8px}
+  .rosCk-btns button{
+    flex:1;padding:7px 10px;border-radius:7px;cursor:pointer;
+    font:600 12px 'Inter',system-ui,sans-serif;transition:all .15s ease;
+    background:transparent;color:var(--text,#E7EAEE);border:1px solid var(--hairline,#262B33);
+  }
+  .rosCk-btns button:hover{border-color:var(--cyan,#f01c26);color:var(--cyan,#f01c26)}
+  #rosCkSi{background:var(--cyan,#f01c26);border-color:var(--cyan,#f01c26);color:#fff}
+  #rosCkSi:hover{filter:brightness(1.12);color:#fff}
+  @media (max-width:520px){#rosCk{left:12px;right:12px;width:auto}}
+</style>
+
+<script>
+(function(){
+  const GA_ID  = 'G-GVWEVDJ870';          // tu ID de Analytics
+  const KEY    = 'ros_cookies';
+  const DIAS   = 365;                     // vuelve a preguntar pasado este tiempo
+  const box    = document.getElementById('rosCk');
+
+  function cargarGA(){
+    if(window.__gaOn || !GA_ID || GA_ID.indexOf('XXXX') > -1) return;
+    window.__gaOn = true;
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+  function borrarCookiesGA(){
+    document.cookie.split(';').forEach(c=>{
+      const n = c.split('=')[0].trim();
+      if(n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid'){
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + location.hostname;
+      }
+    });
+  }
+  function leer(){
+    try{
+      const o = JSON.parse(localStorage.getItem(KEY));
+      if(o && (Date.now() - o.t) < DIAS*864e5) return o.v;
+    }catch(e){}
+    return null;
+  }
+  function guardar(v){
+    try{ localStorage.setItem(KEY, JSON.stringify({v:v, t:Date.now()})); }catch(e){}
+  }
+  function decidir(v){
+    guardar(v); box.hidden = true;
+    if(v === 'si'){ cargarGA(); }
+    else{ borrarCookiesGA(); if(window.__gaOn) location.reload(); }
+  }
+
+  document.getElementById('rosCkSi').onclick = ()=>decidir('si');
+  document.getElementById('rosCkNo').onclick = ()=>decidir('no');
+  window.rosCookies = { reabrir: ()=>{ box.hidden = false; } };
+
+  const previo = leer();
+  if(previo === 'si') cargarGA();
+  else if(previo === null) box.hidden = false;
+})();
+</script>
 </body>
 </html>
