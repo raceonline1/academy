@@ -1,0 +1,10458 @@
+{
+ "server_name": "Race-Online Academy II",
+ "server_id": "",
+ "server_ip": "",
+ "season_guid": "1a73fa01-2a89-4516-9286-63075613ca01",
+ "session_name": "Race Weekend",
+ "session_type": "Race",
+ "track_name": "Paul Ricard",
+ "track_layout_name": "Layout 3C",
+ "championship_id": {
+  "a": "1906141950223402262",
+  "b": "10558235259576764929"
+ },
+ "event_index": 0,
+ "session_index": 0,
+ "is_static": false,
+ "is_completed": true,
+ "specialization": {
+  "@type": "type.googleapis.com/InstantRace.Specialization",
+  "base": {
+   "countdown_time_ms": 5000,
+   "countdown_random_min_time_ms": 250,
+   "countdown_random_max_time_ms": 4000,
+   "session_duration_ms": 2700000,
+   "session_laps": 0,
+   "session_minimum_car_count": 0,
+   "maximum_waiting_for_players_duration_ms": 90000,
+   "minimum_waiting_for_players_duration_ms": 10000,
+   "maximum_session_waiting_for_leader_duration_ms": 0,
+   "maximum_session_overtime_duration_ms": 192000,
+   "maximum_go_to_box_duration_ms": 10000,
+   "maximum_session_overtime_before_next_session": 120000,
+   "start_mode": "Standing_Grid",
+   "starting_position": 0,
+   "waiting_for_players": true,
+   "intro_music": true,
+   "end_music": true,
+   "end_replay_type": "None"
+  },
+  "base_file": "",
+  "base_source": "Custom",
+  "penalty_transformations": {
+   "transformations": [
+    {
+     "type": "PenaltyType_Warning",
+     "trigger_type": "PenaltyTransformation_TriggerType_Count",
+     "trigger_countdown": 3,
+     "triggered_data": {
+      "type": "PenaltyType_Time_Penalty_Seconds",
+      "penalty_time_ms": 5000,
+      "laps_for_clearing": 0
+     },
+     "optional_clearing_type": "PenaltyTransformation_TriggerType_Time_ms",
+     "optional_clearing_countdown": 3600000,
+     "post_session_transformation": {
+      "add_pitlane_time": false
+     }
+    },
+    {
+     "type": "PenaltyType_Drive_Through",
+     "trigger_type": "PenaltyTransformation_TriggerType_Count",
+     "trigger_countdown": 2,
+     "triggered_data": {
+      "type": "PenaltyType_Disqualification",
+      "penalty_time_ms": 0,
+      "laps_for_clearing": 0
+     },
+     "optional_clearing_type": "PenaltyTransformation_TriggerType_Time_ms",
+     "optional_clearing_countdown": 0,
+     "post_session_transformation": {
+      "add_pitlane_time": true
+     }
+    },
+    {
+     "type": "PenaltyType_Stop_And_Go",
+     "trigger_type": "PenaltyTransformation_TriggerType_Count",
+     "trigger_countdown": 2,
+     "triggered_data": {
+      "type": "PenaltyType_Disqualification",
+      "penalty_time_ms": 0,
+      "laps_for_clearing": 0
+     },
+     "optional_clearing_type": "PenaltyTransformation_TriggerType_Lap",
+     "optional_clearing_countdown": 0,
+     "post_session_transformation": {
+      "add_pitlane_time": true
+     }
+    }
+   ]
+  },
+  "penalty_transformations_file": "EA1",
+  "penalty_transformations_source": "Custom",
+  "penalty_investigations": {
+   "triggers": [
+    {
+     "race_car_cut": {
+      "tyres_out": 3,
+      "wet_multiplier": 0
+     },
+     "command_name": "",
+     "checks": [
+      {
+       "data": {
+        "type": "PenaltyType_Warning",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 0
+       },
+       "weight": 0
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Time_Penalty_Seconds",
+        "penalty_time_ms": 5000,
+        "laps_for_clearing": 0
+       },
+       "weight": 1000
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Drive_Through",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 3
+       },
+       "weight": 3000
+      }
+     ]
+    },
+    {
+     "wrong_way": {
+      "min_speed": 2,
+      "speed_multiplier": 0.1,
+      "out_of_track_multiplier": 2
+     },
+     "command_name": "",
+     "checks": [
+      {
+       "data": {
+        "type": "PenaltyType_Warning",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 0
+       },
+       "weight": 30
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Disqualification",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 0
+       },
+       "weight": 100
+      }
+     ]
+    },
+    {
+     "wrong_position_on_start": {
+      "distance_on_grid_thresholds": [
+       {
+        "threshold": 0.3,
+        "level": 1
+       },
+       {
+        "threshold": 0.6,
+        "level": 2
+       }
+      ],
+      "distance_on_start_thresholds": [
+       {
+        "threshold": 0.3,
+        "level": 1
+       },
+       {
+        "threshold": 0.6,
+        "level": 2
+       }
+      ],
+      "rotation_thresholds": [
+       {
+        "threshold": 30,
+        "level": 1
+       },
+       {
+        "threshold": 45,
+        "level": 2
+       }
+      ]
+     },
+     "command_name": "",
+     "checks": [
+      {
+       "data": {
+        "type": "PenaltyType_Time_Penalty_Seconds",
+        "penalty_time_ms": 5000,
+        "laps_for_clearing": 0
+       },
+       "weight": 1
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Drive_Through",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 3
+       },
+       "weight": 2
+      }
+     ]
+    },
+    {
+     "speeding": {
+      "required_speed": 50,
+      "check_if_higher": true
+     },
+     "command_name": "pitlane",
+     "checks": [
+      {
+       "data": {
+        "type": "PenaltyType_Drive_Through",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 3
+       },
+       "weight": 62
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Disqualification",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 0
+       },
+       "weight": 80
+      }
+     ]
+    },
+    {
+     "rolling_start": {
+      "ahead_of_position_thresholds": [
+       {
+        "threshold": 5,
+        "level": 2
+       }
+      ],
+      "wrong_lane_level": 2,
+      "average_speed_thresholds": [
+       {
+        "threshold": 1,
+        "level": 1
+       },
+       {
+        "threshold": 3,
+        "level": 2
+       }
+      ],
+      "green_speed_thresholds": [
+       {
+        "threshold": 3,
+        "level": 1
+       },
+       {
+        "threshold": 8,
+        "level": 2
+       }
+      ],
+      "average_speed_delay_ms": 2000
+     },
+     "command_name": "",
+     "checks": [
+      {
+       "data": {
+        "type": "PenaltyType_Time_Penalty_Seconds",
+        "penalty_time_ms": 5000,
+        "laps_for_clearing": 0
+       },
+       "weight": 1
+      },
+      {
+       "data": {
+        "type": "PenaltyType_Drive_Through",
+        "penalty_time_ms": 0,
+        "laps_for_clearing": 3
+       },
+       "weight": 2
+      }
+     ]
+    }
+   ]
+  },
+  "penalty_investigations_file": "EA1",
+  "penalty_investigations_source": "Custom",
+  "rules": [],
+  "allowed_car_table_keys": [],
+  "allowed_car_keys": []
+ },
+ "car_standings": [
+  {
+   "car_id": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 0,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 1,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 2,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 8,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 5,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 4,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 7,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 3,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 9,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 6,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 10,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 11,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 12,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 13,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 14,
+   "tyre_tread_consumed": {}
+  },
+  {
+   "car_id": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "total_km": 0,
+   "total_fuel_liters": 0,
+   "energy_source_consumed": 0,
+   "energy_source_type": "FuelLiter",
+   "starting_position": 15,
+   "tyre_tread_consumed": {}
+  }
+ ],
+ "driver_standings": [
+  {
+   "a": "4953396099766662921",
+   "b": "10273385601424664752"
+  },
+  {
+   "a": "4696404506696272269",
+   "b": "6471534087732603008"
+  },
+  {
+   "a": "5296066296638699729",
+   "b": "16067221674463328678"
+  },
+  {
+   "a": "5743399512865907695",
+   "b": "11983667951196352658"
+  },
+  {
+   "a": "5504479303236515336",
+   "b": "4416579918236970149"
+  },
+  {
+   "a": "5571056755257079535",
+   "b": "15930307726559407787"
+  },
+  {
+   "a": "5515369473734168894",
+   "b": "1383035075352705922"
+  },
+  {
+   "a": "5479576919949242523",
+   "b": "9453141816754783391"
+  },
+  {
+   "a": "5728566778375005845",
+   "b": "9133109005798876074"
+  },
+  {
+   "a": "5325871001051622921",
+   "b": "3774435866006669228"
+  },
+  {
+   "a": "5017230232818867203",
+   "b": "11429364142107494835"
+  },
+  {
+   "a": "5643953637216265950",
+   "b": "16328613695022455715"
+  },
+  {
+   "a": "5064929746318213443",
+   "b": "15242352346387142018"
+  },
+  {
+   "a": "5718750914476296448",
+   "b": "10827898889633449098"
+  },
+  {
+   "a": "5661272752760011311",
+   "b": "12141062906980450720"
+  },
+  {
+   "a": "4639272047155009938",
+   "b": "11445582632084888483"
+  }
+ ],
+ "time_standings": [
+  2789673,
+  2813449,
+  2821047,
+  2835021,
+  2842344,
+  2843810,
+  2847115,
+  2848113,
+  2891223,
+  2949698,
+  2800961,
+  2801755,
+  2805728,
+  2811701,
+  2842497,
+  2871053
+ ],
+ "drivers": [
+  {
+   "guid": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "first_name": "Aitor",
+   "last_name": "Canto#8",
+   "nickname": "Aitor",
+   "player_id": "76561197989813191",
+   "nation": "ESP",
+   "year_of_birth": 1988
+  },
+  {
+   "guid": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "first_name": "Alvaro",
+   "last_name": "Rico",
+   "nickname": "",
+   "player_id": "76561198817725553",
+   "nation": "ESP",
+   "year_of_birth": 1979
+  },
+  {
+   "guid": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "first_name": "Vicente",
+   "last_name": "Calzado",
+   "nickname": "V.Calzado",
+   "player_id": "76561198158432806",
+   "nation": "ESP",
+   "year_of_birth": 1978
+  },
+  {
+   "guid": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "first_name": "Alex",
+   "last_name": "Maillo",
+   "nickname": "AlexM5",
+   "player_id": "76561198005396398",
+   "nation": "ESP",
+   "year_of_birth": 1991
+  },
+  {
+   "guid": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "first_name": "ivan",
+   "last_name": "gonzalez",
+   "nickname": "IVANPLAYS",
+   "player_id": "76561198001679682",
+   "nation": "ESP",
+   "year_of_birth": 1988
+  },
+  {
+   "guid": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "first_name": "Eduardo",
+   "last_name": "Navarro#13",
+   "nickname": "E. Navarro",
+   "player_id": "76561198880980720",
+   "nation": "ESP",
+   "year_of_birth": 2008
+  },
+  {
+   "guid": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "first_name": "Antonio",
+   "last_name": "Ponce",
+   "nickname": "",
+   "player_id": "76561197987063433",
+   "nation": "ESP",
+   "year_of_birth": 2008
+  },
+  {
+   "guid": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "first_name": "JOSE",
+   "last_name": "CLEMENTE",
+   "nickname": "JOSE",
+   "player_id": "76561199120872691",
+   "nation": "ESP",
+   "year_of_birth": 1986
+  },
+  {
+   "guid": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "first_name": "Adolfo",
+   "last_name": "Jimenez",
+   "nickname": "AJ_6",
+   "player_id": "76561199849322216",
+   "nation": "ESP",
+   "year_of_birth": 1965
+  },
+  {
+   "guid": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "first_name": "Abel",
+   "last_name": "Miranda#102",
+   "nickname": "AbelMiranda",
+   "player_id": "76561198150407777",
+   "nation": "PSE",
+   "year_of_birth": 1993
+  },
+  {
+   "guid": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "first_name": "Adolfo",
+   "last_name": "Ramos ",
+   "nickname": "Adolfo",
+   "player_id": "76561198020819948",
+   "nation": "ESP",
+   "year_of_birth": 1980
+  },
+  {
+   "guid": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "first_name": "luis david",
+   "last_name": "pedroviejo",
+   "nickname": "ldavidpp",
+   "player_id": "76561198809548758",
+   "nation": "ESP",
+   "year_of_birth": 1972
+  },
+  {
+   "guid": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "first_name": "Ramón",
+   "last_name": "Prada",
+   "nickname": "r_prada",
+   "player_id": "76561199042388426",
+   "nation": "ESP",
+   "year_of_birth": 1977
+  },
+  {
+   "guid": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "first_name": "ALBERTO",
+   "last_name": "CASAS",
+   "nickname": "CASAS",
+   "player_id": "76561198236617260",
+   "nation": "ESP",
+   "year_of_birth": 1984
+  },
+  {
+   "guid": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "first_name": "Dario",
+   "last_name": "Serrano",
+   "nickname": "Surion",
+   "player_id": "76561198136666395",
+   "nation": "ESP",
+   "year_of_birth": 1983
+  },
+  {
+   "guid": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "first_name": "Jose",
+   "last_name": "Sobrino",
+   "nickname": "Roquegon",
+   "player_id": "76561199435136885",
+   "nation": "ESP",
+   "year_of_birth": 1961
+  }
+ ],
+ "laps": [
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 111289,
+   "split": [
+    46231,
+    29115,
+    35943
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 107208,
+   "split": [
+    41790,
+    29193,
+    36225
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106119,
+   "split": [
+    41709,
+    28932,
+    35478
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106545,
+   "split": [
+    41682,
+    29121,
+    35742
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106293,
+   "split": [
+    41469,
+    28845,
+    35979
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105924,
+   "split": [
+    41469,
+    28983,
+    35472
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 113142,
+   "split": [
+    45876,
+    31626,
+    35640
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 108726,
+   "split": [
+    43248,
+    29070,
+    36408
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 111945,
+   "split": [
+    46656,
+    28779,
+    36510
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 107187,
+   "split": [
+    42333,
+    28689,
+    36165
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106101,
+   "split": [
+    42069,
+    28581,
+    35451
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105453,
+   "split": [
+    41355,
+    28608,
+    35490
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106494,
+   "split": [
+    41415,
+    29235,
+    35844
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 108192,
+   "split": [
+    41577,
+    30354,
+    36261
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 107532,
+   "split": [
+    41532,
+    30018,
+    35982
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106473,
+   "split": [
+    41877,
+    28728,
+    35868
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105357,
+   "split": [
+    41397,
+    28569,
+    35391
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 109842,
+   "split": [
+    44949,
+    28851,
+    36042
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105702,
+   "split": [
+    42054,
+    28437,
+    35211
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106251,
+   "split": [
+    41544,
+    28794,
+    35913
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105267,
+   "split": [
+    41328,
+    28713,
+    35226
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105333,
+   "split": [
+    41160,
+    28581,
+    35592
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 108390,
+   "split": [
+    43950,
+    28995,
+    35445
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 106254,
+   "split": [
+    41397,
+    28749,
+    36108
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 105267,
+   "split": [
+    41076,
+    28704,
+    35487
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "driver_key": {
+    "a": "4953396099766662921",
+    "b": "10273385601424664752"
+   },
+   "time": 107346,
+   "split": [
+    41430,
+    29640,
+    36276
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 112044,
+   "split": [
+    46926,
+    28929,
+    36189
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 110307,
+   "split": [
+    42264,
+    31386,
+    36657
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 107193,
+   "split": [
+    42255,
+    28857,
+    36081
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 106737,
+   "split": [
+    42237,
+    28692,
+    35808
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 106359,
+   "split": [
+    41673,
+    29070,
+    35616
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 106218,
+   "split": [
+    41754,
+    28746,
+    35718
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 106239,
+   "split": [
+    41766,
+    28566,
+    35907
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 109791,
+   "split": [
+    45171,
+    28653,
+    35967
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105771,
+   "split": [
+    41361,
+    28566,
+    35844
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 108477,
+   "split": [
+    43986,
+    28692,
+    35799
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105564,
+   "split": [
+    41280,
+    28581,
+    35703
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105435,
+   "split": [
+    41433,
+    28566,
+    35436
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 111741,
+   "split": [
+    43227,
+    32787,
+    35727
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 108315,
+   "split": [
+    41646,
+    30717,
+    35952
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 109011,
+   "split": [
+    41367,
+    31635,
+    36009
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 108501,
+   "split": [
+    44142,
+    28746,
+    35613
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 106008,
+   "split": [
+    41520,
+    28746,
+    35742
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 107205,
+   "split": [
+    41547,
+    29250,
+    36408
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105702,
+   "split": [
+    41448,
+    28524,
+    35730
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 114630,
+   "split": [
+    41892,
+    35082,
+    37656
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105747,
+   "split": [
+    41505,
+    28539,
+    35703
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 109644,
+   "split": [
+    41586,
+    28608,
+    39450
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105702,
+   "split": [
+    41460,
+    28596,
+    35646
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 105021,
+   "split": [
+    41292,
+    28389,
+    35340
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 109521,
+   "split": [
+    44892,
+    28833,
+    35796
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "driver_key": {
+    "a": "4696404506696272269",
+    "b": "6471534087732603008"
+   },
+   "time": 111537,
+   "split": [
+    46629,
+    28998,
+    35910
+   ],
+   "flags": 5
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 112913,
+   "split": [
+    47396,
+    29016,
+    36501
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 108900,
+   "split": [
+    42450,
+    29967,
+    36483
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107736,
+   "split": [
+    42135,
+    29001,
+    36600
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 109182,
+   "split": [
+    42798,
+    29853,
+    36531
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107487,
+   "split": [
+    41967,
+    29085,
+    36435
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107682,
+   "split": [
+    41616,
+    29718,
+    36348
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107670,
+   "split": [
+    41919,
+    29316,
+    36435
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107634,
+   "split": [
+    41817,
+    29082,
+    36735
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107685,
+   "split": [
+    42084,
+    28866,
+    36735
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107250,
+   "split": [
+    42084,
+    28983,
+    36183
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 108018,
+   "split": [
+    42984,
+    28899,
+    36135
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107100,
+   "split": [
+    41802,
+    28983,
+    36315
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 108684,
+   "split": [
+    42618,
+    29250,
+    36816
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107319,
+   "split": [
+    42651,
+    28902,
+    35766
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107217,
+   "split": [
+    41934,
+    29118,
+    36165
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 107052,
+   "split": [
+    41550,
+    29301,
+    36201
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106833,
+   "split": [
+    41667,
+    28965,
+    36201
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106854,
+   "split": [
+    41118,
+    29067,
+    36669
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106134,
+   "split": [
+    41433,
+    28833,
+    35868
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106365,
+   "split": [
+    41484,
+    28881,
+    36000
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106170,
+   "split": [
+    41919,
+    28749,
+    35502
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106401,
+   "split": [
+    41649,
+    28983,
+    35769
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 109533,
+   "split": [
+    44466,
+    29268,
+    35799
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106569,
+   "split": [
+    41601,
+    28866,
+    36102
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106185,
+   "split": [
+    41484,
+    28716,
+    35985
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "driver_key": {
+    "a": "5504479303236515336",
+    "b": "4416579918236970149"
+   },
+   "time": 106683,
+   "split": [
+    41634,
+    29034,
+    36015
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 116429,
+   "split": [
+    50333,
+    29727,
+    36369
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 111159,
+   "split": [
+    44406,
+    29967,
+    36786
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107988,
+   "split": [
+    42657,
+    28986,
+    36345
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 108219,
+   "split": [
+    43155,
+    29085,
+    35979
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 108342,
+   "split": [
+    42834,
+    29013,
+    36495
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107655,
+   "split": [
+    42795,
+    28785,
+    36075
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 108210,
+   "split": [
+    42606,
+    29262,
+    36342
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107829,
+   "split": [
+    42729,
+    28995,
+    36105
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107196,
+   "split": [
+    42261,
+    28953,
+    35982
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106980,
+   "split": [
+    41976,
+    28887,
+    36117
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107463,
+   "split": [
+    42600,
+    28863,
+    36000
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 110250,
+   "split": [
+    45546,
+    29118,
+    35586
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107085,
+   "split": [
+    42213,
+    29001,
+    35871
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107463,
+   "split": [
+    42246,
+    29160,
+    36057
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106650,
+   "split": [
+    42477,
+    28743,
+    35430
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 105999,
+   "split": [
+    41871,
+    28659,
+    35469
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106725,
+   "split": [
+    42087,
+    28995,
+    35643
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106851,
+   "split": [
+    42195,
+    28743,
+    35913
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107034,
+   "split": [
+    42453,
+    28713,
+    35868
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106230,
+   "split": [
+    41904,
+    28554,
+    35772
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 109017,
+   "split": [
+    43872,
+    28959,
+    36186
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 107163,
+   "split": [
+    42273,
+    29178,
+    35712
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 105726,
+   "split": [
+    41700,
+    28620,
+    35406
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 105738,
+   "split": [
+    41736,
+    28542,
+    35460
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 106893,
+   "split": [
+    42639,
+    28692,
+    35562
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "driver_key": {
+    "a": "5296066296638699729",
+    "b": "16067221674463328678"
+   },
+   "time": 109785,
+   "split": [
+    42297,
+    28824,
+    38664
+   ],
+   "flags": 5
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 118195,
+   "split": [
+    49510,
+    30897,
+    37788
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 111132,
+   "split": [
+    43371,
+    30450,
+    37311
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109977,
+   "split": [
+    42828,
+    30069,
+    37080
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 110925,
+   "split": [
+    42633,
+    30255,
+    38037
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 110055,
+   "split": [
+    42894,
+    30174,
+    36987
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109920,
+   "split": [
+    42309,
+    30552,
+    37059
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109371,
+   "split": [
+    42417,
+    30051,
+    36903
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109389,
+   "split": [
+    42162,
+    30312,
+    36915
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109185,
+   "split": [
+    42144,
+    29982,
+    37059
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109119,
+   "split": [
+    41991,
+    30015,
+    37113
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109278,
+   "split": [
+    42648,
+    29862,
+    36768
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108975,
+   "split": [
+    42114,
+    29994,
+    36867
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108645,
+   "split": [
+    41955,
+    29937,
+    36753
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109317,
+   "split": [
+    42060,
+    30291,
+    36966
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108831,
+   "split": [
+    42357,
+    29823,
+    36651
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108909,
+   "split": [
+    42255,
+    29928,
+    36726
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108438,
+   "split": [
+    41901,
+    29688,
+    36849
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108870,
+   "split": [
+    42252,
+    29883,
+    36735
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108288,
+   "split": [
+    41871,
+    29700,
+    36717
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108573,
+   "split": [
+    42129,
+    29844,
+    36600
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108924,
+   "split": [
+    41877,
+    30351,
+    36696
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108297,
+   "split": [
+    41814,
+    29865,
+    36618
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108375,
+   "split": [
+    42030,
+    29667,
+    36678
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108849,
+   "split": [
+    41979,
+    29757,
+    37113
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 108429,
+   "split": [
+    42024,
+    29670,
+    36735
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "driver_key": {
+    "a": "5515369473734168894",
+    "b": "1383035075352705922"
+   },
+   "time": 109005,
+   "split": [
+    41982,
+    30150,
+    36873
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 119913,
+   "split": [
+    51048,
+    31017,
+    37848
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111969,
+   "split": [
+    43518,
+    30933,
+    37518
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 113016,
+   "split": [
+    44232,
+    31401,
+    37383
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 113118,
+   "split": [
+    44286,
+    30966,
+    37866
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 114153,
+   "split": [
+    44667,
+    31053,
+    38433
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 112134,
+   "split": [
+    43701,
+    31083,
+    37350
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 113151,
+   "split": [
+    44850,
+    30816,
+    37485
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 112185,
+   "split": [
+    43449,
+    31317,
+    37419
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 112866,
+   "split": [
+    44433,
+    30849,
+    37584
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111885,
+   "split": [
+    44334,
+    30501,
+    37050
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110700,
+   "split": [
+    43167,
+    30333,
+    37200
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 113319,
+   "split": [
+    43935,
+    30717,
+    38667
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111768,
+   "split": [
+    43485,
+    30966,
+    37317
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 114768,
+   "split": [
+    43053,
+    30765,
+    40950
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111567,
+   "split": [
+    43002,
+    30966,
+    37599
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110970,
+   "split": [
+    43302,
+    30699,
+    36969
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110817,
+   "split": [
+    43299,
+    30435,
+    37083
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111117,
+   "split": [
+    42933,
+    30567,
+    37617
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 111285,
+   "split": [
+    43284,
+    30600,
+    37401
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110433,
+   "split": [
+    43050,
+    30750,
+    36633
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110469,
+   "split": [
+    42984,
+    30468,
+    37017
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110916,
+   "split": [
+    43050,
+    30849,
+    37017
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 112854,
+   "split": [
+    44400,
+    30768,
+    37686
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110151,
+   "split": [
+    42867,
+    30465,
+    36819
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "driver_key": {
+    "a": "5064929746318213443",
+    "b": "15242352346387142018"
+   },
+   "time": 110184,
+   "split": [
+    42948,
+    30435,
+    36801
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 121974,
+   "split": [
+    50223,
+    30498,
+    41253
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 112083,
+   "split": [
+    43851,
+    30231,
+    38001
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 110370,
+   "split": [
+    43503,
+    29649,
+    37218
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 110367,
+   "split": [
+    43482,
+    29652,
+    37233
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 110370,
+   "split": [
+    42984,
+    29766,
+    37620
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109449,
+   "split": [
+    42516,
+    29466,
+    37467
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 111003,
+   "split": [
+    44220,
+    29517,
+    37266
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109035,
+   "split": [
+    43068,
+    29250,
+    36717
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109569,
+   "split": [
+    42468,
+    29334,
+    37767
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108483,
+   "split": [
+    42333,
+    29466,
+    36684
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109284,
+   "split": [
+    42366,
+    29169,
+    37749
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108870,
+   "split": [
+    42735,
+    29532,
+    36603
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109416,
+   "split": [
+    42783,
+    29382,
+    37251
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109503,
+   "split": [
+    42336,
+    30267,
+    36900
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109302,
+   "split": [
+    43017,
+    29901,
+    36384
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109734,
+   "split": [
+    43617,
+    29598,
+    36519
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109134,
+   "split": [
+    42984,
+    29517,
+    36633
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109101,
+   "split": [
+    43119,
+    29766,
+    36216
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108852,
+   "split": [
+    42834,
+    29100,
+    36918
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108435,
+   "split": [
+    42516,
+    29118,
+    36801
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108786,
+   "split": [
+    42933,
+    29268,
+    36585
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 113184,
+   "split": [
+    45900,
+    30183,
+    37101
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 108651,
+   "split": [
+    42399,
+    29436,
+    36816
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 120468,
+   "split": [
+    53166,
+    30369,
+    36933
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109467,
+   "split": [
+    42951,
+    29715,
+    36801
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "driver_key": {
+    "a": "5325871001051622921",
+    "b": "3774435866006669228"
+   },
+   "time": 109806,
+   "split": [
+    43152,
+    29499,
+    37155
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 122085,
+   "split": [
+    53766,
+    30678,
+    37641
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 109803,
+   "split": [
+    43269,
+    29841,
+    36693
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108654,
+   "split": [
+    43158,
+    29439,
+    36057
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 109332,
+   "split": [
+    42369,
+    29571,
+    37392
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107826,
+   "split": [
+    42255,
+    29370,
+    36201
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108870,
+   "split": [
+    42861,
+    29475,
+    36534
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108216,
+   "split": [
+    42171,
+    29712,
+    36333
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 109836,
+   "split": [
+    44454,
+    29514,
+    35868
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108036,
+   "split": [
+    42252,
+    29625,
+    36159
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107367,
+   "split": [
+    42228,
+    29199,
+    35940
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 109149,
+   "split": [
+    43185,
+    29568,
+    36396
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108579,
+   "split": [
+    42552,
+    29334,
+    36693
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107796,
+   "split": [
+    42180,
+    29247,
+    36369
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107568,
+   "split": [
+    42075,
+    29310,
+    36183
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 110007,
+   "split": [
+    42480,
+    30888,
+    36639
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 110730,
+   "split": [
+    44994,
+    29385,
+    36351
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 110010,
+   "split": [
+    42309,
+    29982,
+    37719
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107313,
+   "split": [
+    41958,
+    29361,
+    35994
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107556,
+   "split": [
+    42210,
+    29073,
+    36273
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 106914,
+   "split": [
+    41985,
+    29097,
+    35832
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108480,
+   "split": [
+    42507,
+    29523,
+    36450
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107517,
+   "split": [
+    42105,
+    29145,
+    36267
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 108351,
+   "split": [
+    43068,
+    28977,
+    36306
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107802,
+   "split": [
+    42648,
+    28848,
+    36306
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 109374,
+   "split": [
+    44061,
+    29448,
+    35865
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "driver_key": {
+    "a": "5743399512865907695",
+    "b": "11983667951196352658"
+   },
+   "time": 107874,
+   "split": [
+    42534,
+    29241,
+    36099
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 122137,
+   "split": [
+    50905,
+    30366,
+    40866
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 112245,
+   "split": [
+    44289,
+    29835,
+    38121
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 111036,
+   "split": [
+    43680,
+    29871,
+    37485
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110748,
+   "split": [
+    43089,
+    30162,
+    37497
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 120789,
+   "split": [
+    53178,
+    29757,
+    37854
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 111417,
+   "split": [
+    43458,
+    29628,
+    38331
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110451,
+   "split": [
+    43608,
+    29658,
+    37185
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110214,
+   "split": [
+    43080,
+    29883,
+    37251
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 111204,
+   "split": [
+    43992,
+    29673,
+    37539
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110061,
+   "split": [
+    43083,
+    29625,
+    37353
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109656,
+   "split": [
+    42837,
+    29691,
+    37128
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109959,
+   "split": [
+    42696,
+    29982,
+    37281
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110712,
+   "split": [
+    43263,
+    30081,
+    37368
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109704,
+   "split": [
+    42924,
+    29616,
+    37164
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109380,
+   "split": [
+    42555,
+    29793,
+    37032
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109731,
+   "split": [
+    43041,
+    29670,
+    37020
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110472,
+   "split": [
+    43245,
+    29823,
+    37404
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109632,
+   "split": [
+    43014,
+    29358,
+    37260
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109260,
+   "split": [
+    42819,
+    29457,
+    36984
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 111924,
+   "split": [
+    44241,
+    30201,
+    37482
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110238,
+   "split": [
+    42786,
+    29904,
+    37548
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109902,
+   "split": [
+    43209,
+    29661,
+    37032
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 110505,
+   "split": [
+    43065,
+    29841,
+    37599
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109305,
+   "split": [
+    42567,
+    29628,
+    37110
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 109422,
+   "split": [
+    42954,
+    29445,
+    37023
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "driver_key": {
+    "a": "5728566778375005845",
+    "b": "9133109005798876074"
+   },
+   "time": 111072,
+   "split": [
+    43092,
+    30252,
+    37728
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 123719,
+   "split": [
+    55004,
+    30387,
+    38328
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 121308,
+   "split": [
+    54828,
+    30015,
+    36465
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108282,
+   "split": [
+    42555,
+    29304,
+    36423
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108027,
+   "split": [
+    42369,
+    29313,
+    36345
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 110802,
+   "split": [
+    42876,
+    29865,
+    38061
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 109683,
+   "split": [
+    42735,
+    30741,
+    36207
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108294,
+   "split": [
+    42315,
+    29655,
+    36324
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108123,
+   "split": [
+    42474,
+    29805,
+    35844
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107316,
+   "split": [
+    42060,
+    29304,
+    35952
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108126,
+   "split": [
+    42180,
+    29487,
+    36459
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108678,
+   "split": [
+    42603,
+    29250,
+    36825
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 110625,
+   "split": [
+    44877,
+    29535,
+    36213
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107901,
+   "split": [
+    41982,
+    29691,
+    36228
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108369,
+   "split": [
+    41844,
+    29229,
+    37296
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107691,
+   "split": [
+    42267,
+    29196,
+    36228
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 110808,
+   "split": [
+    44451,
+    29343,
+    37014
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108849,
+   "split": [
+    43206,
+    29619,
+    36024
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108696,
+   "split": [
+    43305,
+    29391,
+    36000
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 108027,
+   "split": [
+    42489,
+    29451,
+    36087
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107049,
+   "split": [
+    42105,
+    29550,
+    35394
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 106662,
+   "split": [
+    41937,
+    29043,
+    35682
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 109203,
+   "split": [
+    44460,
+    28881,
+    35862
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 110349,
+   "split": [
+    44799,
+    29301,
+    36249
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 106596,
+   "split": [
+    41916,
+    29037,
+    35643
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107331,
+   "split": [
+    41988,
+    29313,
+    36030
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "driver_key": {
+    "a": "5479576919949242523",
+    "b": "9453141816754783391"
+   },
+   "time": 107565,
+   "split": [
+    42015,
+    29112,
+    36438
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 124151,
+   "split": [
+    53774,
+    31080,
+    39297
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 111933,
+   "split": [
+    44181,
+    29853,
+    37899
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110577,
+   "split": [
+    43077,
+    30309,
+    37191
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110325,
+   "split": [
+    43095,
+    30252,
+    36978
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 122142,
+   "split": [
+    55296,
+    29754,
+    37092
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110493,
+   "split": [
+    43467,
+    30192,
+    36834
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109980,
+   "split": [
+    43410,
+    29931,
+    36639
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 111312,
+   "split": [
+    43998,
+    30387,
+    36927
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 112068,
+   "split": [
+    44583,
+    30306,
+    37179
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110769,
+   "split": [
+    43953,
+    29820,
+    36996
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110679,
+   "split": [
+    43722,
+    30114,
+    36843
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 111507,
+   "split": [
+    44022,
+    29907,
+    37578
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 111660,
+   "split": [
+    42990,
+    29949,
+    38721
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109713,
+   "split": [
+    43497,
+    29508,
+    36708
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 111345,
+   "split": [
+    44814,
+    29790,
+    36741
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 108834,
+   "split": [
+    42831,
+    29805,
+    36198
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109287,
+   "split": [
+    42600,
+    30087,
+    36600
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109521,
+   "split": [
+    43143,
+    29877,
+    36501
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109662,
+   "split": [
+    43389,
+    29562,
+    36711
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 108774,
+   "split": [
+    42660,
+    29523,
+    36591
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 108450,
+   "split": [
+    42288,
+    29595,
+    36567
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 110022,
+   "split": [
+    44070,
+    29517,
+    36435
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109356,
+   "split": [
+    43350,
+    29532,
+    36474
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109221,
+   "split": [
+    43785,
+    29367,
+    36069
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "driver_key": {
+    "a": "5017230232818867203",
+    "b": "11429364142107494835"
+   },
+   "time": 109140,
+   "split": [
+    43404,
+    29259,
+    36477
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 122049,
+   "split": [
+    52083,
+    31065,
+    38901
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 125100,
+   "split": [
+    54633,
+    31869,
+    38598
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 114252,
+   "split": [
+    44718,
+    30702,
+    38832
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113385,
+   "split": [
+    44049,
+    30453,
+    38883
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113301,
+   "split": [
+    44016,
+    30384,
+    38901
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112716,
+   "split": [
+    44067,
+    30867,
+    37782
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113853,
+   "split": [
+    45018,
+    30468,
+    38367
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112083,
+   "split": [
+    43515,
+    30201,
+    38367
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113109,
+   "split": [
+    43884,
+    30783,
+    38442
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112185,
+   "split": [
+    43467,
+    30183,
+    38535
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113934,
+   "split": [
+    44265,
+    30801,
+    38868
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112266,
+   "split": [
+    43149,
+    30867,
+    38250
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 111852,
+   "split": [
+    43818,
+    30234,
+    37800
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112035,
+   "split": [
+    43668,
+    30381,
+    37986
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 111951,
+   "split": [
+    43266,
+    30399,
+    38286
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 111933,
+   "split": [
+    43017,
+    30684,
+    38232
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113502,
+   "split": [
+    43467,
+    30768,
+    39267
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 111051,
+   "split": [
+    43032,
+    30051,
+    37968
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112416,
+   "split": [
+    43500,
+    30966,
+    37950
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112386,
+   "split": [
+    43620,
+    30231,
+    38535
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113385,
+   "split": [
+    44133,
+    30951,
+    38301
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113100,
+   "split": [
+    44367,
+    30417,
+    38316
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 113052,
+   "split": [
+    43383,
+    31617,
+    38052
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112932,
+   "split": [
+    43449,
+    31284,
+    38199
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "driver_key": {
+    "a": "5661272752760011311",
+    "b": "12141062906980450720"
+   },
+   "time": 112452,
+   "split": [
+    43935,
+    30567,
+    37950
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 125259,
+   "split": [
+    52767,
+    31230,
+    41262
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 113031,
+   "split": [
+    44409,
+    30789,
+    37833
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111456,
+   "split": [
+    43413,
+    30492,
+    37551
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111801,
+   "split": [
+    43440,
+    30588,
+    37773
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111711,
+   "split": [
+    43626,
+    30357,
+    37728
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111222,
+   "split": [
+    43335,
+    30609,
+    37278
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 113367,
+   "split": [
+    44787,
+    30585,
+    37995
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 112731,
+   "split": [
+    44547,
+    30867,
+    37317
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 112278,
+   "split": [
+    44457,
+    30288,
+    37533
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 114123,
+   "split": [
+    44724,
+    31149,
+    38250
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111303,
+   "split": [
+    43662,
+    30432,
+    37209
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110403,
+   "split": [
+    43038,
+    30099,
+    37266
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110451,
+   "split": [
+    42999,
+    30489,
+    36963
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110739,
+   "split": [
+    43014,
+    30051,
+    37674
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111534,
+   "split": [
+    43230,
+    30498,
+    37806
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110703,
+   "split": [
+    43179,
+    30168,
+    37356
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110691,
+   "split": [
+    42801,
+    30099,
+    37791
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110814,
+   "split": [
+    43293,
+    30390,
+    37131
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110718,
+   "split": [
+    43095,
+    30444,
+    37179
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110832,
+   "split": [
+    43119,
+    30267,
+    37446
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111186,
+   "split": [
+    43521,
+    30516,
+    37149
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110901,
+   "split": [
+    43143,
+    30453,
+    37305
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 111564,
+   "split": [
+    42798,
+    30369,
+    38397
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 110721,
+   "split": [
+    42723,
+    30339,
+    37659
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "driver_key": {
+    "a": "5643953637216265950",
+    "b": "16328613695022455715"
+   },
+   "time": 112272,
+   "split": [
+    45039,
+    30027,
+    37206
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 122187,
+   "split": [
+    51999,
+    31728,
+    38460
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 115212,
+   "split": [
+    45978,
+    31431,
+    37803
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114546,
+   "split": [
+    44880,
+    31320,
+    38346
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114702,
+   "split": [
+    45792,
+    31008,
+    37902
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114804,
+   "split": [
+    44691,
+    31440,
+    38673
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 113658,
+   "split": [
+    44169,
+    31107,
+    38382
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114645,
+   "split": [
+    44379,
+    31707,
+    38559
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 115512,
+   "split": [
+    45057,
+    30951,
+    39504
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 115425,
+   "split": [
+    44247,
+    31941,
+    39237
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114525,
+   "split": [
+    45324,
+    31086,
+    38115
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114069,
+   "split": [
+    44433,
+    31497,
+    38139
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 112590,
+   "split": [
+    43713,
+    30696,
+    38181
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 112905,
+   "split": [
+    43857,
+    30930,
+    38118
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 113511,
+   "split": [
+    43968,
+    30462,
+    39081
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 115437,
+   "split": [
+    44280,
+    30687,
+    40470
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 118542,
+   "split": [
+    48198,
+    31209,
+    39135
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114537,
+   "split": [
+    44958,
+    30720,
+    38859
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 112923,
+   "split": [
+    44100,
+    30375,
+    38448
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114036,
+   "split": [
+    45135,
+    30999,
+    37902
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 113391,
+   "split": [
+    43857,
+    30675,
+    38859
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114069,
+   "split": [
+    44859,
+    31395,
+    37815
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114603,
+   "split": [
+    44046,
+    31320,
+    39237
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114024,
+   "split": [
+    43836,
+    30774,
+    39414
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 113748,
+   "split": [
+    44124,
+    31020,
+    38604
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "driver_key": {
+    "a": "4639272047155009938",
+    "b": "11445582632084888483"
+   },
+   "time": 114147,
+   "split": [
+    44721,
+    30444,
+    38982
+   ],
+   "flags": 5
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 127350,
+   "split": [
+    58740,
+    30585,
+    38025
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 112524,
+   "split": [
+    43965,
+    30729,
+    37830
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 112644,
+   "split": [
+    43740,
+    31233,
+    37671
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 112428,
+   "split": [
+    43455,
+    30573,
+    38400
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 114534,
+   "split": [
+    45981,
+    30411,
+    38142
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111582,
+   "split": [
+    43692,
+    30135,
+    37755
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111189,
+   "split": [
+    43362,
+    30315,
+    37512
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111819,
+   "split": [
+    44337,
+    30111,
+    37371
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111048,
+   "split": [
+    43476,
+    30348,
+    37224
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111825,
+   "split": [
+    42909,
+    30444,
+    38472
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 112188,
+   "split": [
+    44544,
+    30384,
+    37260
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111066,
+   "split": [
+    43467,
+    30387,
+    37212
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 110613,
+   "split": [
+    43170,
+    30309,
+    37134
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111876,
+   "split": [
+    43341,
+    30330,
+    38205
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111450,
+   "split": [
+    43473,
+    30270,
+    37707
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111687,
+   "split": [
+    43959,
+    30537,
+    37191
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111699,
+   "split": [
+    43212,
+    31086,
+    37401
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 112014,
+   "split": [
+    43587,
+    30318,
+    38109
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111729,
+   "split": [
+    44193,
+    30075,
+    37461
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111339,
+   "split": [
+    43245,
+    29955,
+    38139
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111351,
+   "split": [
+    43278,
+    30060,
+    38013
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111774,
+   "split": [
+    43635,
+    30966,
+    37173
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 111129,
+   "split": [
+    43272,
+    30543,
+    37314
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 114279,
+   "split": [
+    46461,
+    30183,
+    37635
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "driver_key": {
+    "a": "5718750914476296448",
+    "b": "10827898889633449098"
+   },
+   "time": 110583,
+   "split": [
+    43491,
+    29868,
+    37224
+   ],
+   "flags": 6
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 132715,
+   "split": [
+    66772,
+    29694,
+    36249
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108519,
+   "split": [
+    41868,
+    30315,
+    36336
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 109482,
+   "split": [
+    42933,
+    29799,
+    36750
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107883,
+   "split": [
+    42468,
+    29466,
+    35949
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108885,
+   "split": [
+    43083,
+    29667,
+    36135
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107316,
+   "split": [
+    42048,
+    29202,
+    36066
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107817,
+   "split": [
+    42534,
+    29466,
+    35817
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107418,
+   "split": [
+    41817,
+    29385,
+    36216
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108516,
+   "split": [
+    43317,
+    29265,
+    35934
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108135,
+   "split": [
+    42249,
+    29736,
+    36150
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106767,
+   "split": [
+    41982,
+    28851,
+    35934
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106749,
+   "split": [
+    41715,
+    28800,
+    36234
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106368,
+   "split": [
+    41784,
+    28917,
+    35667
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107250,
+   "split": [
+    41982,
+    29616,
+    35652
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 109500,
+   "split": [
+    42198,
+    30786,
+    36516
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108450,
+   "split": [
+    42600,
+    29334,
+    36516
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107133,
+   "split": [
+    41682,
+    29817,
+    35634
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 109017,
+   "split": [
+    44085,
+    29217,
+    35715
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106569,
+   "split": [
+    41751,
+    28950,
+    35868
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107583,
+   "split": [
+    42483,
+    29133,
+    35967
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106533,
+   "split": [
+    41934,
+    28917,
+    35682
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106485,
+   "split": [
+    41616,
+    29151,
+    35718
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 111882,
+   "split": [
+    45348,
+    30768,
+    35766
+   ],
+   "flags": 1
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 106551,
+   "split": [
+    41367,
+    29634,
+    35550
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 107283,
+   "split": [
+    41667,
+    29616,
+    36000
+   ],
+   "flags": 2
+  },
+  {
+   "car_key": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "driver_key": {
+    "a": "5571056755257079535",
+    "b": "15930307726559407787"
+   },
+   "time": 108018,
+   "split": [
+    42999,
+    29268,
+    35751
+   ],
+   "flags": 6
+  }
+ ],
+ "car_points": [],
+ "driver_points": [],
+ "cars": [
+  {
+   "car_id": {
+    "a": "5630480100855423963",
+    "b": "15449906286608111518"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 5
+  },
+  {
+   "car_id": {
+    "a": "4984909180987180292",
+    "b": "6500608795106370182"
+   },
+   "model_displayname": "Ford Escort RS Cosworth",
+   "model_mechanical_preset": "",
+   "performance_indicator": 8.45621872,
+   "race_number": 28
+  },
+  {
+   "car_id": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "model_displayname": "Abarth 695 Biposto",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.2205915,
+   "race_number": 79
+  },
+  {
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 2
+  },
+  {
+   "car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 3
+  },
+  {
+   "car_id": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 928
+  },
+  {
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 78
+  },
+  {
+   "car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 1
+  },
+  {
+   "car_id": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 66
+  },
+  {
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "model_displayname": "Caterham Academy",
+   "model_mechanical_preset": "",
+   "performance_indicator": 8.22548103,
+   "race_number": 70
+  },
+  {
+   "car_id": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 7
+  },
+  {
+   "car_id": {
+    "a": "5653523605243794679",
+    "b": "10518640330431967921"
+   },
+   "model_displayname": "Abarth 695 Biposto",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.2205915,
+   "race_number": 4
+  },
+  {
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "model_displayname": "Abarth 695 Biposto",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.2205915,
+   "race_number": 0
+  },
+  {
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "model_displayname": "Abarth 695 Biposto",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.2205915,
+   "race_number": 26
+  },
+  {
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "model_displayname": "Abarth 695 Biposto",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.2205915,
+   "race_number": 12
+  },
+  {
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "model_displayname": "Mini John Cooper S",
+   "model_mechanical_preset": "",
+   "performance_indicator": 10.978734,
+   "race_number": 44
+  }
+ ],
+ "collisions": [
+  {
+   "local_timestamp": 2809986.5211,
+   "server_timestamp": 2189386.5191778103,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 0.408450037,
+   "world_pos": {
+    "x": 1622.65051,
+    "y": 471.88,
+    "z": -1814.32544
+   },
+   "rel_pos": {
+    "x": -0.800447226,
+    "y": -0.385832459,
+    "z": 2.02111745
+   },
+   "normal": {
+    "x": 0.316282898,
+    "y": 0.292547286,
+    "z": -0.902430713
+   }
+  },
+  {
+   "local_timestamp": 2810211.5211,
+   "server_timestamp": 2189611.5201389054,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 113.447029,
+   "world_pos": {
+    "x": 1629.52051,
+    "y": 472.512146,
+    "z": -1811.85681
+   },
+   "rel_pos": {
+    "x": -0.821519434,
+    "y": 0.163580298,
+    "z": 2.06696558
+   },
+   "normal": {
+    "x": -0.94424063,
+    "y": -0.0106281294,
+    "z": -0.329084575
+   }
+  },
+  {
+   "local_timestamp": 2063627.8978,
+   "server_timestamp": 2263892.1908302968,
+   "car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "other_car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 13.7110071,
+   "world_pos": {
+    "x": 2009.53113,
+    "y": 476.183441,
+    "z": -1336.8689
+   },
+   "rel_pos": {
+    "x": -0.686794758,
+    "y": 0.00915805064,
+    "z": -1.05236721
+   },
+   "normal": {
+    "x": 0.92667836,
+    "y": -0.0393540971,
+    "z": 0.37378931
+   }
+  },
+  {
+   "local_timestamp": 3103594.6787,
+   "server_timestamp": 2263896.7862371108,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "other_car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 13.7238836,
+   "world_pos": {
+    "x": 2009.52832,
+    "y": 476.19342,
+    "z": -1336.85767
+   },
+   "rel_pos": {
+    "x": 0.799650311,
+    "y": 0.032519754,
+    "z": 0.986805856
+   },
+   "normal": {
+    "x": -0.929527044,
+    "y": 0.0430938564,
+    "z": -0.36622718
+   }
+  },
+  {
+   "local_timestamp": 2884803.5211,
+   "server_timestamp": 2264200.3610528163,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "other_car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 14.5251303,
+   "world_pos": {
+    "x": 2011.79211,
+    "y": 476.600128,
+    "z": -1411.95447
+   },
+   "rel_pos": {
+    "x": 0.784070194,
+    "y": -0.113824405,
+    "z": 0.0833632126
+   },
+   "normal": {
+    "x": -0.977391899,
+    "y": 0.00731764222,
+    "z": -0.211308956
+   }
+  },
+  {
+   "local_timestamp": 2107566.3091,
+   "server_timestamp": 2264211.5375742121,
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "other_car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 14.0815592,
+   "world_pos": {
+    "x": 2011.70837,
+    "y": 476.586792,
+    "z": -1411.5907
+   },
+   "rel_pos": {
+    "x": -0.716441333,
+    "y": -0.0113349892,
+    "z": 0.934580445
+   },
+   "normal": {
+    "x": 0.977773905,
+    "y": -0.00530082872,
+    "z": 0.209595144
+   }
+  },
+  {
+   "local_timestamp": 2884920.5211,
+   "server_timestamp": 2264317.3610528163,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "other_car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 2.70546532,
+   "world_pos": {
+    "x": 2010.8634,
+    "y": 476.574188,
+    "z": -1408.8064
+   },
+   "rel_pos": {
+    "x": 0.795447588,
+    "y": -0.128265321,
+    "z": -0.00398511207
+   },
+   "normal": {
+    "x": -0.977865219,
+    "y": 0.00794907659,
+    "z": -0.209084839
+   }
+  },
+  {
+   "local_timestamp": 2107683.3091,
+   "server_timestamp": 2264328.5375742121,
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "other_car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 9.13847065,
+   "world_pos": {
+    "x": 2011.24585,
+    "y": 476.628845,
+    "z": -1410.36804
+   },
+   "rel_pos": {
+    "x": -0.697630465,
+    "y": -0.00191688456,
+    "z": -1.08931
+   },
+   "normal": {
+    "x": 0.944272816,
+    "y": -0.148096398,
+    "z": 0.293966532
+   }
+  },
+  {
+   "local_timestamp": 2129426.6732,
+   "server_timestamp": 2298012.7599255652,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 26.154026,
+   "world_pos": {
+    "x": 1760.10938,
+    "y": 474.295624,
+    "z": -1809.61548
+   },
+   "rel_pos": {
+    "x": -0.858187318,
+    "y": -0.269662946,
+    "z": 1.54881847
+   },
+   "normal": {
+    "x": -0.885903835,
+    "y": 0.0165695455,
+    "z": -0.46357289
+   }
+  },
+  {
+   "local_timestamp": 2129534.6732,
+   "server_timestamp": 2298120.7599255652,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 5.60703611,
+   "world_pos": {
+    "x": 1760.78,
+    "y": 474.802917,
+    "z": -1810.44934
+   },
+   "rel_pos": {
+    "x": -0.361089617,
+    "y": 0.180520177,
+    "z": 0.180699512
+   },
+   "normal": {
+    "x": -0.00507538626,
+    "y": -0.998583734,
+    "z": -0.0529605784
+   }
+  },
+  {
+   "local_timestamp": 2129642.6732,
+   "server_timestamp": 2298228.7599255652,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 26.7485504,
+   "world_pos": {
+    "x": 1761.65735,
+    "y": 474.977142,
+    "z": -1812.00085
+   },
+   "rel_pos": {
+    "x": 0.111383691,
+    "y": 0.262501091,
+    "z": -0.528992772
+   },
+   "normal": {
+    "x": -0.00109794515,
+    "y": 0.998614669,
+    "z": 0.0526077412
+   }
+  },
+  {
+   "local_timestamp": 2129750.6732,
+   "server_timestamp": 2298336.7599255652,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 4.50410032,
+   "world_pos": {
+    "x": 1762.40784,
+    "y": 474.974854,
+    "z": -1813.88037
+   },
+   "rel_pos": {
+    "x": 0.661946416,
+    "y": 0.158002153,
+    "z": -1.10691607
+   },
+   "normal": {
+    "x": 0.564902842,
+    "y": 0.23770915,
+    "z": 0.79017663
+   }
+  },
+  {
+   "local_timestamp": 2129858.6732,
+   "server_timestamp": 2298444.7599255652,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 7.84614468,
+   "world_pos": {
+    "x": 1764.24878,
+    "y": 474.60788,
+    "z": -1815.33215
+   },
+   "rel_pos": {
+    "x": -7.24975635e-14,
+    "y": -0.326262027,
+    "z": -1.33431017
+   },
+   "normal": {
+    "x": 0.913239062,
+    "y": 0.0327680521,
+    "z": 0.406104296
+   }
+  },
+  {
+   "local_timestamp": 2696302.2298999997,
+   "server_timestamp": 2315236.3201877829,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 7.67194653,
+   "world_pos": {
+    "x": 1821.15515,
+    "y": 476.889343,
+    "z": -1819.896
+   },
+   "rel_pos": {
+    "x": -0.792141557,
+    "y": -0.0729044,
+    "z": 0.993207753
+   },
+   "normal": {
+    "x": 0.681022108,
+    "y": 0.0298635922,
+    "z": -0.731653631
+   }
+  },
+  {
+   "local_timestamp": 2555413.6426,
+   "server_timestamp": 2315231.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 7.83372688,
+   "world_pos": {
+    "x": 1821.03735,
+    "y": 476.846313,
+    "z": -1819.98743
+   },
+   "rel_pos": {
+    "x": 0.687153041,
+    "y": 0.0081577925,
+    "z": -1.05567312
+   },
+   "normal": {
+    "x": -0.674863338,
+    "y": -0.0307000577,
+    "z": 0.737303853
+   }
+  },
+  {
+   "local_timestamp": 2555665.6426,
+   "server_timestamp": 2315483.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 5.07796717,
+   "world_pos": {
+    "x": 1825.66492,
+    "y": 476.910675,
+    "z": -1815.90308
+   },
+   "rel_pos": {
+    "x": 0.686128676,
+    "y": 0.00482512452,
+    "z": -1.28312
+   },
+   "normal": {
+    "x": -0.649950147,
+    "y": -0.249435648,
+    "z": 0.717876494
+   }
+  },
+  {
+   "local_timestamp": 2696716.2298999997,
+   "server_timestamp": 2315650.3201877829,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 1.80259907,
+   "world_pos": {
+    "x": 1828.61975,
+    "y": 476.925934,
+    "z": -1812.93591
+   },
+   "rel_pos": {
+    "x": -0.787358463,
+    "y": -0.111176379,
+    "z": 1.00112915
+   },
+   "normal": {
+    "x": 0.59042424,
+    "y": 0.250884563,
+    "z": -0.767109
+   }
+  },
+  {
+   "local_timestamp": 2555827.6426,
+   "server_timestamp": 2315645.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 4.62085485,
+   "world_pos": {
+    "x": 1828.6366,
+    "y": 476.946198,
+    "z": -1813.06909
+   },
+   "rel_pos": {
+    "x": 0.691775203,
+    "y": 0.0117256669,
+    "z": -1.39908993
+   },
+   "normal": {
+    "x": -0.669248581,
+    "y": -0.25819239,
+    "z": 0.696737409
+   }
+  },
+  {
+   "local_timestamp": 2696851.2298999997,
+   "server_timestamp": 2315785.3201877829,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 1.41920936,
+   "world_pos": {
+    "x": 1831.02209,
+    "y": 476.94812,
+    "z": -1810.45435
+   },
+   "rel_pos": {
+    "x": -0.788472593,
+    "y": -0.102261327,
+    "z": 0.999283969
+   },
+   "normal": {
+    "x": 0.587348223,
+    "y": 0.255021065,
+    "z": -0.768105686
+   }
+  },
+  {
+   "local_timestamp": 2555962.6426,
+   "server_timestamp": 2315780.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.38149667,
+   "world_pos": {
+    "x": 1831.08191,
+    "y": 476.897797,
+    "z": -1810.59631
+   },
+   "rel_pos": {
+    "x": 0.689819872,
+    "y": -0.0554855503,
+    "z": -1.4554069
+   },
+   "normal": {
+    "x": -0.337815166,
+    "y": -0.0520371497,
+    "z": 0.939772844
+   }
+  },
+  {
+   "local_timestamp": 2696959.2298999997,
+   "server_timestamp": 2315893.3201877829,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 1.10311365,
+   "world_pos": {
+    "x": 1832.93384,
+    "y": 476.950348,
+    "z": -1808.39807
+   },
+   "rel_pos": {
+    "x": -0.789126575,
+    "y": -0.0970286205,
+    "z": 0.998200893
+   },
+   "normal": {
+    "x": 0.574822545,
+    "y": 0.259323388,
+    "z": -0.776099503
+   }
+  },
+  {
+   "local_timestamp": 2556088.6426,
+   "server_timestamp": 2315906.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.9308725,
+   "world_pos": {
+    "x": 1833.3595,
+    "y": 476.867889,
+    "z": -1808.1991
+   },
+   "rel_pos": {
+    "x": 0.686846375,
+    "y": -0.0841250941,
+    "z": -1.47462261
+   },
+   "normal": {
+    "x": -0.339554369,
+    "y": -0.0545272119,
+    "z": 0.9390046
+   }
+  },
+  {
+   "local_timestamp": 2697076.2298999997,
+   "server_timestamp": 2316010.3201877829,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.100017428,
+   "world_pos": {
+    "x": 1834.99707,
+    "y": 476.934875,
+    "z": -1806.1095
+   },
+   "rel_pos": {
+    "x": -0.789178729,
+    "y": -0.0952592343,
+    "z": 0.997774661
+   },
+   "normal": {
+    "x": 0.465685904,
+    "y": 0.0512965098,
+    "z": -0.883462131
+   }
+  },
+  {
+   "local_timestamp": 2556196.6426,
+   "server_timestamp": 2316014.5066313217,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.136468679,
+   "world_pos": {
+    "x": 1835.30103,
+    "y": 476.825653,
+    "z": -1806.09302
+   },
+   "rel_pos": {
+    "x": 0.683879793,
+    "y": -0.112698,
+    "z": -1.49379361
+   },
+   "normal": {
+    "x": -0.710906684,
+    "y": -0.176358387,
+    "z": 0.680815279
+   }
+  },
+  {
+   "local_timestamp": 2697184.2298999997,
+   "server_timestamp": 2316118.7750438913,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.0548144877,
+   "world_pos": {
+    "x": 1836.88379,
+    "y": 476.913452,
+    "z": -1803.93433
+   },
+   "rel_pos": {
+    "x": -0.789074719,
+    "y": -0.0952742323,
+    "z": 0.997741461
+   },
+   "normal": {
+    "x": 0.483052,
+    "y": 0.047829695,
+    "z": -0.874284327
+   }
+  },
+  {
+   "local_timestamp": 2556304.6426,
+   "server_timestamp": 2316123.0746156611,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.0347707309,
+   "world_pos": {
+    "x": 1837.23901,
+    "y": 476.798706,
+    "z": -1803.95203
+   },
+   "rel_pos": {
+    "x": 0.683039308,
+    "y": -0.120792836,
+    "z": -1.4992249
+   },
+   "normal": {
+    "x": -0.322713196,
+    "y": -0.0609761328,
+    "z": 0.944530606
+   }
+  },
+  {
+   "local_timestamp": 2697292.2298999997,
+   "server_timestamp": 2316226.7750438913,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.587126851,
+   "world_pos": {
+    "x": 1839.04041,
+    "y": 476.624268,
+    "z": -1801.50598
+   },
+   "rel_pos": {
+    "x": -0.684791,
+    "y": -0.362413138,
+    "z": 1.33027172
+   },
+   "normal": {
+    "x": 0.386770457,
+    "y": -0.0744563788,
+    "z": -0.919165313
+   }
+  },
+  {
+   "local_timestamp": 2556412.6426,
+   "server_timestamp": 2316231.0746156611,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.0467138328,
+   "world_pos": {
+    "x": 1839.17932,
+    "y": 476.776093,
+    "z": -1801.79358
+   },
+   "rel_pos": {
+    "x": 0.682869434,
+    "y": -0.122429296,
+    "z": -1.50032282
+   },
+   "normal": {
+    "x": -0.317218363,
+    "y": -0.0591435693,
+    "z": 0.9465065
+   }
+  },
+  {
+   "local_timestamp": 2697400.2298999997,
+   "server_timestamp": 2316334.7750438913,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.750120223,
+   "world_pos": {
+    "x": 1840.93384,
+    "y": 476.81604,
+    "z": -1799.25244
+   },
+   "rel_pos": {
+    "x": -0.662734151,
+    "y": -0.129776552,
+    "z": 1.34103715
+   },
+   "normal": {
+    "x": 0.458663046,
+    "y": 0.0667719245,
+    "z": -0.886098
+   }
+  },
+  {
+   "local_timestamp": 2556520.6426,
+   "server_timestamp": 2316339.0746156611,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.0908681452,
+   "world_pos": {
+    "x": 1841.09912,
+    "y": 476.745,
+    "z": -1799.59302
+   },
+   "rel_pos": {
+    "x": 0.682599604,
+    "y": -0.125028029,
+    "z": -1.50206649
+   },
+   "normal": {
+    "x": -0.312241673,
+    "y": -0.0616404824,
+    "z": 0.948000848
+   }
+  },
+  {
+   "local_timestamp": 2556646.6426,
+   "server_timestamp": 2316465.0746156611,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.212050661,
+   "world_pos": {
+    "x": 1843.4,
+    "y": 476.845184,
+    "z": -1796.9082
+   },
+   "rel_pos": {
+    "x": 0.696972191,
+    "y": 0.013402909,
+    "z": -1.40918612
+   },
+   "normal": {
+    "x": -0.283095032,
+    "y": -0.0767437145,
+    "z": 0.956016541
+   }
+  },
+  {
+   "local_timestamp": 2697562.2298999997,
+   "server_timestamp": 2316496.7750438913,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.63846803,
+   "world_pos": {
+    "x": 1843.94043,
+    "y": 476.827271,
+    "z": -1795.99561
+   },
+   "rel_pos": {
+    "x": -0.661354125,
+    "y": -0.0720090494,
+    "z": 1.3491801
+   },
+   "normal": {
+    "x": 0.190641925,
+    "y": 0.255208164,
+    "z": -0.947905302
+   }
+  },
+  {
+   "local_timestamp": 2698102.2298999997,
+   "server_timestamp": 2317036.7750438913,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 7.71860504,
+   "world_pos": {
+    "x": 1855.09192,
+    "y": 476.410706,
+    "z": -1786.16406
+   },
+   "rel_pos": {
+    "x": -0.404128373,
+    "y": -0.358387262,
+    "z": 1.49202049
+   },
+   "normal": {
+    "x": -0.706463635,
+    "y": -0.00811943226,
+    "z": -0.707702816
+   }
+  },
+  {
+   "local_timestamp": 2557240.6426,
+   "server_timestamp": 2317059.0746156611,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 11.3145533,
+   "world_pos": {
+    "x": 1855.85828,
+    "y": 476.466644,
+    "z": -1786.08777
+   },
+   "rel_pos": {
+    "x": 0.686554849,
+    "y": -0.242668882,
+    "z": -0.314102024
+   },
+   "normal": {
+    "x": 0.734488964,
+    "y": -0.0761917606,
+    "z": 0.674329877
+   }
+  },
+  {
+   "local_timestamp": 2698246.2298999997,
+   "server_timestamp": 2317179.5024719452,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.05599713,
+   "world_pos": {
+    "x": 1858.4043,
+    "y": 476.310181,
+    "z": -1784.2428
+   },
+   "rel_pos": {
+    "x": 0.4012447,
+    "y": -0.358297765,
+    "z": 1.48475099
+   },
+   "normal": {
+    "x": -0.973997474,
+    "y": -0.0478323139,
+    "z": -0.221452013
+   }
+  },
+  {
+   "local_timestamp": 2699056.2298999997,
+   "server_timestamp": 2317989.5024719452,
+   "car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "other_car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 9.05253,
+   "world_pos": {
+    "x": 1873.29517,
+    "y": 476.424774,
+    "z": -1771.53064
+   },
+   "rel_pos": {
+    "x": 0.79379046,
+    "y": -0.059710741,
+    "z": 0.990476966
+   },
+   "normal": {
+    "x": -0.754972339,
+    "y": 0.22673735,
+    "z": 0.61531049
+   }
+  },
+  {
+   "local_timestamp": 2558203.6426,
+   "server_timestamp": 2318021.8586078305,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "other_car_id": {
+    "a": "5374419838025641871",
+    "b": "7125390726264070078"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 6.14377356,
+   "world_pos": {
+    "x": 1873.85022,
+    "y": 476.414703,
+    "z": -1771.0542
+   },
+   "rel_pos": {
+    "x": 0.696113288,
+    "y": -0.00179203576,
+    "z": -1.0990684
+   },
+   "normal": {
+    "x": 0.68257165,
+    "y": -0.233957499,
+    "z": -0.692358196
+   }
+  },
+  {
+   "local_timestamp": 2308563.1126,
+   "server_timestamp": 2403324.624310663,
+   "car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.58275819,
+   "world_pos": {
+    "x": 1339.03528,
+    "y": 469.985657,
+    "z": -1825.21143
+   },
+   "rel_pos": {
+    "x": -0.680609286,
+    "y": 0.00369936554,
+    "z": -0.665552199
+   },
+   "normal": {
+    "x": -0.581327736,
+    "y": -0.0118991882,
+    "z": -0.81358248
+   }
+  },
+  {
+   "local_timestamp": 2796869.6628,
+   "server_timestamp": 2403313.7920177369,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 5.52107811,
+   "world_pos": {
+    "x": 1338.84412,
+    "y": 469.980652,
+    "z": -1825.0863
+   },
+   "rel_pos": {
+    "x": 0.710128486,
+    "y": 0.0845700279,
+    "z": 0.999495804
+   },
+   "normal": {
+    "x": 0.591938376,
+    "y": 0.016260922,
+    "z": 0.805819154
+   }
+  },
+  {
+   "local_timestamp": 2852984.6628,
+   "server_timestamp": 2459430.0010204753,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 4.82423592,
+   "world_pos": {
+    "x": 2426.02808,
+    "y": 476.523773,
+    "z": -1137.51855
+   },
+   "rel_pos": {
+    "x": -0.704727113,
+    "y": -0.119473986,
+    "z": 0.861431777
+   },
+   "normal": {
+    "x": -0.997765183,
+    "y": 0.00310495216,
+    "z": -0.0667456165
+   }
+  },
+  {
+   "local_timestamp": 2259179.8978,
+   "server_timestamp": 2459443.1491285688,
+   "car_id": {
+    "a": "5415529744726601609",
+    "b": "2016523158638786437"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.96108842,
+   "world_pos": {
+    "x": 2426.01587,
+    "y": 476.535,
+    "z": -1137.94324
+   },
+   "rel_pos": {
+    "x": 0.69028604,
+    "y": -0.109793432,
+    "z": -0.755031765
+   },
+   "normal": {
+    "x": 0.999204099,
+    "y": 0.000942800136,
+    "z": 0.0398779809
+   }
+  },
+  {
+   "local_timestamp": 3394906.6787,
+   "server_timestamp": 2555210.8572453419,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 53.8518753,
+   "world_pos": {
+    "x": 2568.64941,
+    "y": 489.199158,
+    "z": -1466.14136
+   },
+   "rel_pos": {
+    "x": -0.744802535,
+    "y": -0.134917721,
+    "z": 1.02974033
+   },
+   "normal": {
+    "x": 0.578811109,
+    "y": 0.0610368848,
+    "z": -0.813174188
+   }
+  },
+  {
+   "local_timestamp": 3464575.6787,
+   "server_timestamp": 2624883.5505418116,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "other_car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 28.6524353,
+   "world_pos": {
+    "x": 1333.22192,
+    "y": 469.830353,
+    "z": -1781.27722
+   },
+   "rel_pos": {
+    "x": -0.635248,
+    "y": 0.00535845151,
+    "z": -2.06650972
+   },
+   "normal": {
+    "x": -0.831777453,
+    "y": 0.336718738,
+    "z": -0.441323906
+   }
+  },
+  {
+   "local_timestamp": 2468223.3091,
+   "server_timestamp": 2624875.6862622085,
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "other_car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 19.4019566,
+   "world_pos": {
+    "x": 1333.32507,
+    "y": 469.734711,
+    "z": -1781.13318
+   },
+   "rel_pos": {
+    "x": 0.102302529,
+    "y": 0.0128983371,
+    "z": 1.21337891
+   },
+   "normal": {
+    "x": 0.602652431,
+    "y": 0.401637942,
+    "z": 0.689562917
+   }
+  },
+  {
+   "local_timestamp": 3464692.6787,
+   "server_timestamp": 2625000.5505418116,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "other_car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 7.28041935,
+   "world_pos": {
+    "x": 1331.20862,
+    "y": 469.660828,
+    "z": -1782.82458
+   },
+   "rel_pos": {
+    "x": -0.611808181,
+    "y": -0.148292199,
+    "z": -2.13613296
+   },
+   "normal": {
+    "x": -0.763396382,
+    "y": -0.0916754231,
+    "z": -0.639391601
+   }
+  },
+  {
+   "local_timestamp": 2468358.3091,
+   "server_timestamp": 2625010.6862622085,
+   "car_id": {
+    "a": "5646146361690767223",
+    "b": "2356912093369435829"
+   },
+   "other_car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.97800112,
+   "world_pos": {
+    "x": 1331.60376,
+    "y": 469.656372,
+    "z": -1782.8739
+   },
+   "rel_pos": {
+    "x": -0.20190157,
+    "y": -0.0574005842,
+    "z": 1.19531584
+   },
+   "normal": {
+    "x": 0.734002054,
+    "y": 0.0326598138,
+    "z": 0.678361475
+   }
+  },
+  {
+   "local_timestamp": 3063377.6628,
+   "server_timestamp": 2669824.3442140003,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 153.705673,
+   "world_pos": {
+    "x": 2568.47021,
+    "y": 489.199677,
+    "z": -1466.21558
+   },
+   "rel_pos": {
+    "x": -0.494209,
+    "y": -0.0569647662,
+    "z": 2.38081932
+   },
+   "normal": {
+    "x": -0.543781102,
+    "y": -0.0230880082,
+    "z": -0.838909447
+   }
+  },
+  {
+   "local_timestamp": 3264077.6628,
+   "server_timestamp": 2870526.3557711313,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 3.25133038,
+   "world_pos": {
+    "x": 1735.83459,
+    "y": 473.702332,
+    "z": -1800.06531
+   },
+   "rel_pos": {
+    "x": 0.228547648,
+    "y": -0.0245272107,
+    "z": 1.61976671
+   },
+   "normal": {
+    "x": -0.825949371,
+    "y": 0.35754326,
+    "z": 0.435856044
+   }
+  },
+  {
+   "local_timestamp": 3491205.5211,
+   "server_timestamp": 2870590.5666080639,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 1.7132796,
+   "world_pos": {
+    "x": 1737.28564,
+    "y": 473.712402,
+    "z": -1800.70105
+   },
+   "rel_pos": {
+    "x": -0.227592394,
+    "y": -0.0998817608,
+    "z": -2.16466165
+   },
+   "normal": {
+    "x": 0.855711162,
+    "y": -0.120086908,
+    "z": -0.503326476
+   }
+  },
+  {
+   "local_timestamp": 3531309.5211,
+   "server_timestamp": 2910694.8348532277,
+   "car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 2.3590517,
+   "world_pos": {
+    "x": 2444.86401,
+    "y": 476.170807,
+    "z": -1093.26514
+   },
+   "rel_pos": {
+    "x": -0.55949235,
+    "y": -0.142635,
+    "z": -2.13791966
+   },
+   "normal": {
+    "x": -0.605848193,
+    "y": -0.39396131,
+    "z": -0.69118917
+   }
+  },
+  {
+   "local_timestamp": 3304253.6628,
+   "server_timestamp": 2910703.8268499207,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "5106669753523942842",
+    "b": "6109824359677437879"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 2.62974691,
+   "world_pos": {
+    "x": 2444.72046,
+    "y": 476.167145,
+    "z": -1093.49
+   },
+   "rel_pos": {
+    "x": 0.225668386,
+    "y": -0.042182155,
+    "z": 1.61679935
+   },
+   "normal": {
+    "x": 0.603864968,
+    "y": 0.392256886,
+    "z": 0.693888783
+   }
+  },
+  {
+   "local_timestamp": 3939037.6787,
+   "server_timestamp": 3099351.6113934661,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 17.5468731,
+   "world_pos": {
+    "x": 1827.43286,
+    "y": 476.841461,
+    "z": -1814.83313
+   },
+   "rel_pos": {
+    "x": -0.477196932,
+    "y": -0.131460667,
+    "z": -2.14583802
+   },
+   "normal": {
+    "x": 0.717738688,
+    "y": -0.373626262,
+    "z": 0.587583721
+   }
+  },
+  {
+   "local_timestamp": 3492902.6628,
+   "server_timestamp": 3099352.3919288414,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 17.3469982,
+   "world_pos": {
+    "x": 1827.48328,
+    "y": 476.936127,
+    "z": -1814.80457
+   },
+   "rel_pos": {
+    "x": 0.23795554,
+    "y": 0.0331599414,
+    "z": 1.6294626
+   },
+   "normal": {
+    "x": -0.708410144,
+    "y": 0.3753438,
+    "z": -0.597722471
+   }
+  },
+  {
+   "local_timestamp": 3939145.6787,
+   "server_timestamp": 3099459.6450467333,
+   "car_id": {
+    "a": "5439758562476420448",
+    "b": "17704697635152869002"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 2.9653368,
+   "world_pos": {
+    "x": 1828.99829,
+    "y": 476.813446,
+    "z": -1813.1106
+   },
+   "rel_pos": {
+    "x": -0.484514803,
+    "y": -0.139412925,
+    "z": -2.12951207
+   },
+   "normal": {
+    "x": 0.730962873,
+    "y": -0.362663537,
+    "z": 0.578073084
+   }
+  },
+  {
+   "local_timestamp": 3648814.6426,
+   "server_timestamp": 3408647.5907266,
+   "car_id": {
+    "a": "4711100732751770004",
+    "b": "3114280160748075930"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 21.8750286,
+   "world_pos": {
+    "x": 1760.10791,
+    "y": 474.289185,
+    "z": -1809.61719
+   },
+   "rel_pos": {
+    "x": -0.825154424,
+    "y": -0.275854617,
+    "z": -1.2161665
+   },
+   "normal": {
+    "x": -0.881941915,
+    "y": 0.0345142558,
+    "z": -0.470092744
+   }
+  },
+  {
+   "local_timestamp": 6073238.3692000005,
+   "server_timestamp": 3625799.43528353,
+   "car_id": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "other_car_id": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 0.187625423,
+   "world_pos": {
+    "x": 2427.88647,
+    "y": 476.470367,
+    "z": -1138.88977
+   },
+   "rel_pos": {
+    "x": -0.526742339,
+    "y": -0.219234809,
+    "z": 1.22990155
+   },
+   "normal": {
+    "x": -0.580156863,
+    "y": -0.722459078,
+    "z": 0.37612617
+   }
+  },
+  {
+   "local_timestamp": 6625240.1634,
+   "server_timestamp": 3625877.821621289,
+   "car_id": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "other_car_id": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 4.04004192,
+   "world_pos": {
+    "x": 2428.05542,
+    "y": 476.552979,
+    "z": -1140.552
+   },
+   "rel_pos": {
+    "x": 0.571687043,
+    "y": -0.189696446,
+    "z": -1.73055518
+   },
+   "normal": {
+    "x": 0.145869613,
+    "y": 0.810418725,
+    "z": -0.567400694
+   }
+  },
+  {
+   "local_timestamp": 6073382.3692000005,
+   "server_timestamp": 3625943.43528353,
+   "car_id": {
+    "a": "5360194584370947412",
+    "b": "15673862106249473186"
+   },
+   "other_car_id": {
+    "a": "5744465938094604531",
+    "b": "14876301590815875458"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 4.35397434,
+   "world_pos": {
+    "x": 2428.12207,
+    "y": 476.629791,
+    "z": -1142.02295
+   },
+   "rel_pos": {
+    "x": -0.618973374,
+    "y": -0.164182529,
+    "z": 1.13522279
+   },
+   "normal": {
+    "x": -0.163582474,
+    "y": -0.803651154,
+    "z": 0.572176218
+   }
+  },
+  {
+   "local_timestamp": 3661938.1126,
+   "server_timestamp": 3756689.5369983027,
+   "car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "other_car_id": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 10.9649,
+   "world_pos": {
+    "x": 2430.77368,
+    "y": 476.049896,
+    "z": -1115.40735
+   },
+   "rel_pos": {
+    "x": -0.675799,
+    "y": -0.0895707756,
+    "z": -1.35492527
+   },
+   "normal": {
+    "x": -0.970196486,
+    "y": 0.189888686,
+    "z": 0.150535896
+   }
+  },
+  {
+   "local_timestamp": 3947716.5206,
+   "server_timestamp": 3756761.8133897344,
+   "car_id": {
+    "a": "4957170806494492878",
+    "b": "11351678898433949337"
+   },
+   "other_car_id": {
+    "a": "4925587538445736116",
+    "b": "12531739707876508820"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 4.87380552,
+   "world_pos": {
+    "x": 2430.2793,
+    "y": 476.138855,
+    "z": -1117.39612
+   },
+   "rel_pos": {
+    "x": 0.677444637,
+    "y": 0.0647705495,
+    "z": 0.980137587
+   },
+   "normal": {
+    "x": 0.966883421,
+    "y": -0.0168975312,
+    "z": 0.25465855
+   }
+  },
+  {
+   "local_timestamp": 4565639.6628,
+   "server_timestamp": 4172100.3316765884,
+   "car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "other_car_id": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 13.4711905,
+   "world_pos": {
+    "x": 2010.91919,
+    "y": 476.482239,
+    "z": -1384.09375
+   },
+   "rel_pos": {
+    "x": -0.579078615,
+    "y": 0.0936371461,
+    "z": 1.4241724
+   },
+   "normal": {
+    "x": 0.410375714,
+    "y": 0.062419869,
+    "z": -0.909777761
+   }
+  },
+  {
+   "local_timestamp": 3895703.3564,
+   "server_timestamp": 4172135.342874812,
+   "car_id": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "other_car_id": {
+    "a": "5009494704683029014",
+    "b": "7550801243111999130"
+   },
+   "collider": "Car",
+   "has_damage": true,
+   "relative_impact_kmh": 14.4899645,
+   "world_pos": {
+    "x": 2011.31494,
+    "y": 476.476715,
+    "z": -1382.96045
+   },
+   "rel_pos": {
+    "x": 0.741919875,
+    "y": 0.0185062438,
+    "z": -1.95410061
+   },
+   "normal": {
+    "x": -0.742865205,
+    "y": -0.399649292,
+    "z": 0.537058353
+   }
+  },
+  {
+   "local_timestamp": 4369184.6732,
+   "server_timestamp": 4537845.853704473,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 40.7184,
+   "world_pos": {
+    "x": 1303.52661,
+    "y": 470.291077,
+    "z": -1805.68579
+   },
+   "rel_pos": {
+    "x": 0.71339643,
+    "y": 0.627168715,
+    "z": 1.55990851
+   },
+   "normal": {
+    "x": 0.738927126,
+    "y": 0.0374035686,
+    "z": 0.67274642
+   }
+  },
+  {
+   "local_timestamp": 4369292.6732,
+   "server_timestamp": 4537953.853704473,
+   "car_id": {
+    "a": "4785652451369001109",
+    "b": "16856269451390271647"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 22.7903423,
+   "world_pos": {
+    "x": 1303.10474,
+    "y": 469.521332,
+    "z": -1806.77112
+   },
+   "rel_pos": {
+    "x": 0.715987623,
+    "y": -0.135416403,
+    "z": 1.44436407
+   },
+   "normal": {
+    "x": -0.893040955,
+    "y": -0.0158976093,
+    "z": 0.449694484
+   }
+  },
+  {
+   "local_timestamp": 4565663.3564,
+   "server_timestamp": 4842091.3479576912,
+   "car_id": {
+    "a": "5624758754004888368",
+    "b": "17321996728926498960"
+   },
+   "collider": "Object",
+   "has_damage": false,
+   "relative_impact_kmh": 80.3383713,
+   "world_pos": {
+    "x": 2011.89062,
+    "y": 476.932495,
+    "z": -1435.94604
+   },
+   "rel_pos": {
+    "x": -0.784297049,
+    "y": -0.0853212923,
+    "z": 1.90860868
+   },
+   "normal": {
+    "x": 0.52192241,
+    "y": 0.00753406,
+    "z": -0.852959692
+   }
+  }
+ ],
+ "penalty_collection": {
+  "session_penalties": [
+   {
+    "car_id": {
+     "a": "4711100732751770004",
+     "b": "3114280160748075930"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 11,
+      "given_session_time_ms": "1344626",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "4785652451369001109",
+     "b": "16856269451390271647"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 22,
+      "given_session_time_ms": "2502617",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 19,
+      "given_session_time_ms": "2231906",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 19,
+      "given_session_time_ms": "2180687",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 18,
+      "given_session_time_ms": "2068679",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 13,
+      "given_session_time_ms": "1529257",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 12,
+      "given_session_time_ms": "1420164",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 9,
+      "given_session_time_ms": "1097504",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 3,
+      "given_session_time_ms": "514624",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 3,
+      "given_session_time_ms": "465817",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "4957170806494492878",
+     "b": "11351678898433949337"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 17,
+      "given_session_time_ms": "1981423",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 15,
+      "given_session_time_ms": "1764278",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 3,
+      "given_session_time_ms": "474370",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 0,
+      "given_session_time_ms": "159853",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "5009494704683029014",
+     "b": "7550801243111999130"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 20,
+      "given_session_time_ms": "2425863",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "5415529744726601609",
+     "b": "2016523158638786437"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 24,
+      "given_session_time_ms": "2777336",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 21,
+      "given_session_time_ms": "2440983",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 21,
+      "given_session_time_ms": "2437945",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 16,
+      "given_session_time_ms": "1953783",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 16,
+      "given_session_time_ms": "1888630",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 15,
+      "given_session_time_ms": "1844733",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 15,
+      "given_session_time_ms": "1781213",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 12,
+      "given_session_time_ms": "1454702",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 11,
+      "given_session_time_ms": "1346629",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 10,
+      "given_session_time_ms": "1287675",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 10,
+      "given_session_time_ms": "1237067",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 8,
+      "given_session_time_ms": "1019034",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 8,
+      "given_session_time_ms": "1013522",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 6,
+      "given_session_time_ms": "852004",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 6,
+      "given_session_time_ms": "796566",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 0,
+      "given_session_time_ms": "131099",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 0,
+      "given_session_time_ms": "128378",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "5630480100855423963",
+     "b": "15449906286608111518"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 20,
+      "given_session_time_ms": "2286331",
+      "cleared_session_time_ms": "2286331"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 1,
+      "given_session_time_ms": "239192",
+      "cleared_session_time_ms": "2286331"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 0,
+      "given_session_time_ms": "131216",
+      "cleared_session_time_ms": "2286331"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 25,
+      "given_session_time_ms": "2880714",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 20,
+      "given_session_time_ms": "2346622",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 20,
+      "given_session_time_ms": "2286331",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 1,
+      "given_session_time_ms": "280143",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "5646146361690767223",
+     "b": "2356912093369435829"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 8,
+      "given_session_time_ms": "1032789",
+      "cleared_session_time_ms": "1032789"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 7,
+      "given_session_time_ms": "922164",
+      "cleared_session_time_ms": "1032789"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 1,
+      "given_session_time_ms": "246836",
+      "cleared_session_time_ms": "1032789"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 21,
+      "given_session_time_ms": "2465591",
+      "cleared_session_time_ms": "2465591"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 9,
+      "given_session_time_ms": "1147995",
+      "cleared_session_time_ms": "2465591"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 9,
+      "given_session_time_ms": "1145399",
+      "cleared_session_time_ms": "2465591"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 23,
+      "given_session_time_ms": "2684854",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 21,
+      "given_session_time_ms": "2465591",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 11,
+      "given_session_time_ms": "1366565",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 10,
+      "given_session_time_ms": "1255192",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 8,
+      "given_session_time_ms": "1032789",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   },
+   {
+    "car_id": {
+     "a": "5744465938094604531",
+     "b": "14876301590815875458"
+    },
+    "pending_penalties": [],
+    "cleared_penalties": [
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 25,
+      "given_session_time_ms": "2819078",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Warning",
+       "penalty_time_ms": 0,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 13,
+      "given_session_time_ms": "1559004",
+      "cleared_session_time_ms": "2891352"
+     },
+     {
+      "penalty_data": {
+       "type": "PenaltyType_Time_Penalty_Seconds",
+       "penalty_time_ms": 5000,
+       "laps_for_clearing": 0
+      },
+      "investigation": "InvestigationType_Racecar_Cut",
+      "given_lap_count": 1,
+      "given_session_time_ms": "247751",
+      "cleared_session_time_ms": "2891352"
+     }
+    ]
+   }
+  ]
+ }
+}
