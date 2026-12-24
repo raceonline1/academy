@@ -855,6 +855,15 @@
   .class-tag.cat-bronce{color:#CD7F32;}
   .class-tag.cat-plata{color:#C0C0C0;}
   .class-tag.cat-oro{color:#FFD700;}
+  /* Fila de clase en la clasificación de pilotos (modo no combinado) */
+  tbody tr.fila-clase td{
+    padding:0;height:25px;text-align:center;background:#1b1f26;color:var(--text);
+    font:700 15px/1 'Inter',system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;
+  }
+  tbody tr.fila-clase:hover td{background:#1b1f26;}
+  tbody tr.fila-clase td.cat-bronce{color:#CD7F32;}
+  tbody tr.fila-clase td.cat-plata{color:#C0C0C0;}
+  tbody tr.fila-clase td.cat-oro{color:#FFD700;}
   tr.fila-piloto{cursor:pointer;}
   .avatar-lista{
     width:38px;height:38px;border-radius:50%;
@@ -3690,23 +3699,40 @@ function renderClasificacion(){
   // Combinado: se respeta tal cual el orden de filas que trae el JSON (sin separar por clase),
   // igual que en el modal de Resultados del calendario.
   // Separado (por defecto): comportamiento actual, agrupando y renumerando por clase.
-  const filas = combinar
+  let filas = combinar
     ? DB.clasificacion.map((c, i) => ({ item: c, posClase: i + 1 }))
     : agruparPorClase_(DB.clasificacion);
+
+  // Modo separado: orden fijo de clases (de arriba abajo) y una fila-título antes de cada clase.
+  if(!combinar){
+    const ORDEN = ['GT3','GT2','GT4','ORO 3','ORO 2','ORO 1','PLATA 3','PLATA 2','PLATA 1','BRONCE 3','BRONCE 2','BRONCE 1'];
+    const norm = x => String(x || '').trim().replace(/\s+/g, ' ').toUpperCase();
+    const rango = f => { const i = ORDEN.indexOf(norm(getVal(f.item, 'Clase'))); return i === -1 ? ORDEN.length : i; };
+    filas = filas.map((f, i) => ({ f, i })).sort((a, b) => (rango(a.f) - rango(b.f)) || (a.i - b.i)).map(x => x.f);
+  }
 
   if(filas.length === 0){
     tbody.innerHTML = '<tr><td colspan="15" style="color:var(--text-dim); text-align:center;">Todavía no hay clasificación registrada.</td></tr>';
     return;
   }
 
+  let claseAnterior = null;
   tbody.innerHTML = filas.map(({item:c, posClase})=>{
+    let cabeceraClase = '';
+    if(!combinar){
+      const claseActual = String(getVal(c, 'Clase') || '').trim();
+      if(claseActual !== claseAnterior){
+        claseAnterior = claseActual;
+        cabeceraClase = `<tr class="fila-clase"><td colspan="15" class="${catTagClass(claseActual)}">${esc(claseActual)}</td></tr>`;
+      }
+    }
     const posBadgeClass = posClase===1 ? 'p1' : (posClase===2 ? 'p2' : (posClase===3 ? 'p3' : ''));
     const pen = getVal(c, 'Pen.');
 
     const marcaHtml = marcaLogoHtml(getVal(c, 'Marca'));
     const pr = pilotoDeFilaClasificacion_(c);
 
-    return `
+    return cabeceraClase + `
     <tr>
       <td><span class="pos-badge ${posBadgeClass}">${posClase}</span></td>
       <td><span class="class-tag">${esc(getVal(c, 'Clase'))}</span></td>
